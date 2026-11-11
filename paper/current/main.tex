@@ -18,11 +18,11 @@
 \maketitle
 \begin{otherlanguage}{english}
 \begin{abstract}
-This work investigates how far local language models can conduct initial exploration of an unfamiliar web application and observe potential failures. E2P connects project inspection, a bounded action catalogue, browser observations, and test generation. In a paired comparison across four applications, the model policy reached 12 domain effects and seeded uniform selection reached six. The difference was concentrated in one application, with higher median exploration time for the model. Replays confirmed all 18 effects using evaluator-defined assertions. A controlled test checked card creation and restoration and distinguished the original from two deliberately altered versions. The results characterize the scope and cost of exploration under the evaluated conditions.
+This work investigates how far local language models can conduct initial exploration of an unfamiliar web application and observe potential failures. E2P connects project inspection, a bounded action catalogue, browser observations, and test generation. In a paired comparison across four applications, E2P reached 12 domain effects and an experimental baseline using seeded uniform selection reached six. The difference was concentrated in one application, with higher median exploration time for E2P. Replays confirmed all 18 effects using evaluator-defined assertions. A controlled test checked card creation and restoration and distinguished the original from two deliberately altered versions. The results characterize the scope and cost of exploration under the evaluated conditions.
 \end{abstract}
 \end{otherlanguage}
 \begin{resumo}
-Este trabalho investiga até que ponto modelos de linguagem locais conseguem realizar uma exploração inicial de uma aplicação web desconhecida e observar possíveis falhas. O E2P conecta inspeção de projeto, catálogo limitado de ações, observações no navegador e geração de testes. Em uma comparação pareada em quatro aplicações, a política com modelo alcançou 12 efeitos de domínio e a seleção uniforme com semente, seis. A diferença concentrou-se em uma aplicação, com maior tempo mediano de exploração para o modelo. Reexecuções confirmaram os 18 efeitos com asserções definidas pelo avaliador. Um teste controlado verificou a criação e a restauração de cartão e distinguiu o original de duas versões alteradas deliberadamente. Os resultados caracterizam alcance e custo da exploração nas condições avaliadas.
+Este trabalho investiga até que ponto modelos de linguagem locais conseguem realizar uma exploração inicial de uma aplicação web desconhecida e observar possíveis falhas. O E2P conecta inspeção de projeto, catálogo limitado de ações, observações no navegador e geração de testes. Em uma comparação pareada em quatro aplicações, o E2P alcançou 12 efeitos de domínio e a referência experimental com seleção uniforme e semente, seis. A diferença concentrou-se em uma aplicação, com maior tempo mediano de exploração para o E2P. Reexecuções confirmaram os 18 efeitos com asserções definidas pelo avaliador. Um teste controlado verificou a criação e a restauração de cartão e distinguiu o original de duas versões alteradas deliberadamente. Os resultados caracterizam alcance e custo da exploração nas condições avaliadas.
 \end{resumo}
 
 \section{Introdução}\label{sec:intro}
@@ -85,15 +85,45 @@ A Tabela~\ref{tab:corpus} apresenta as aplicações por finalidade predominante.
 \caption{Aplicações utilizadas e comportamentos de interesse para exploração.}
 \label{tab:corpus}
 \footnotesize
-\begin{tabular}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{6.4cm}>{\raggedright\arraybackslash}p{4.5cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}p{7.4cm}>{\raggedright\arraybackslash}p{3.75cm}}
 \toprule
-Família (n) & Aplicações e finalidade & Exigência de observação\\
+Família (n) & Aplicações e o que permitem fazer & Efeitos a observar\\
 \midrule
-Dados e formulários (5) & DOM Array Methods: listas; Expense Tracker: lançamentos; Form Validator: campos; Memory Cards: cartões; Movie Seat Booking: assentos. & Entrada, validação, alteração de valores e estado preservado.\\
-Busca e seleção (5) & Exchange Rate: moedas; Infinite Scroll Blog: publicações; Lyrics Search: letras; Meal Finder: receitas; Product Filtering: produtos. & Consulta, resultados, seleção de detalhe e resposta de serviços.\\
-Mídia e voz (4) & Custom Video Player: vídeo; Music Player: áudio; Speak Number Guess: reconhecimento; Speech Text Reader: síntese. & Controles, identidade do conteúdo e sinais de reprodução ou fala.\\
-Jogos e temporização (5) & Breakout: colisões; Hangman: palpites; New Year Countdown: calendário; Relaxer App: respiração; Typing Game: digitação. & Teclado, sequências, pontuação e mudanças temporais.\\
-Interação e ordenação (2) & Modal Menu Slider: painéis; Sortable List: lista reordenável. & Abertura, fechamento e alteração da ordem.\\
+Dados e formulários (5) &
+\textbf{DOM Array Methods} ordena e filtra patrimônios.
+\textbf{Expense Tracker} registra receitas e despesas.
+\textbf{Form Validator} valida dados de cadastro.
+\textbf{Memory Cards} cria cartões de estudo com perguntas e respostas.
+\textbf{Movie Seat Booking} seleciona filme e lugares para calcular o preço. &
+Mudanças no saldo e no preço, mensagens de validação e restauração de dados após recarregar.\\
+\addlinespace
+Busca e seleção (5) &
+\textbf{Exchange Rate} converte valores entre moedas.
+\textbf{Infinite Scroll Blog} carrega publicações à medida que se rola a página.
+\textbf{Lyrics Search} busca letras por título ou artista.
+\textbf{Meal Finder} busca receitas e exibe ingredientes.
+\textbf{Product Filtering} filtra produtos por texto e categoria. &
+Valor convertido, novos itens ao rolar e resultados que correspondem à consulta ou ao filtro.\\
+\addlinespace
+Mídia e voz (4) &
+\textbf{Custom Video Player} reproduz e avança em um vídeo.
+\textbf{Music Player} reproduz músicas e troca de faixa.
+\textbf{Speak Number Guess} interpreta palpites falados.
+\textbf{Speech Text Reader} lê textos em voz alta. &
+Mudança de faixa ou posição, retorno ao palpite e início ou pausa da reprodução.\\
+\addlinespace
+Jogos e temporização (5) &
+\textbf{Breakout} usa uma raquete para rebater a bola contra blocos.
+\textbf{Hangman} revela letras de uma palavra oculta.
+\textbf{New Year Countdown} conta o tempo até o ano-novo.
+\textbf{Relaxer App} guia ciclos de respiração.
+\textbf{Typing Game} desafia a digitar palavras dentro do prazo. &
+Blocos removidos, letras reveladas, pontuação, tempo restante e fases da respiração.\\
+\addlinespace
+Interação e ordenação (2) &
+\textbf{Modal Menu Slider} abre um menu lateral e um diálogo de cadastro.
+\textbf{Sortable List} reordena pessoas por patrimônio via arraste. &
+Visibilidade dos painéis, mudança de posição e indicação da ordem correta.\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -124,14 +154,34 @@ arrow/.style={-{Latex[length=2mm]},thick},node distance=0.48cm and 0.55cm]
 
 A validação inclui duas explorações por aplicação em Expense Tracker, Movie Seat Booking e Modal Menu Slider, alternando os alvos entre repetições. Os casos permitem investigar entrada tipada e cálculo, seleção com persistência e ciclo de painéis, respectivamente. O perfil de acesso é convidado, com dados fictícios e contexto de navegador isolado em cada tentativa. A implementação dos serviços é identificada por resumos criptográficos (\textit{hashes}) e mantida fixa durante a coleta.
 
-As rodadas complementares utilizam Form Validator, Music Player, Memory Cards e TodoMVC React~\cite{tastejs2026todomvc}, com duas repetições intercaladas por configuração. O último acrescenta outra origem, componentes React, gerenciamento de estado e filtros por rotas, sem serviço próprio no servidor. Foram usadas as mesmas revisões dos alvos nas duas configurações, com arquivos-fonte conferidos após normalização dos finais de linha.
+Nas rodadas complementares, Form Validator permite observar o retorno à submissão de dados, Music Player combina controles de reprodução e mudanças de faixa, e Memory Cards permite acompanhar criação e restauração de dados locais. TodoMVC React~\cite{tastejs2026todomvc} acrescenta componentes React, gerenciamento de estado e filtros por rotas. Houve duas repetições intercaladas por configuração, com os mesmos arquivos-fonte dos alvos após normalização dos finais de linha. A Figura~\ref{fig:interfaces} ilustra dois estados dessas aplicações.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.47\linewidth}
+\centering
+\includegraphics[width=\linewidth]{figures/form-validator.png}\par
+\small (a) Form Validator após a submissão.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}
+\centering
+\includegraphics[width=\linewidth]{figures/memory-cards.png}\par
+\small (b) Memory Cards durante a criação.
+\end{minipage}
+\caption{Interfaces de duas aplicações avaliadas, com dados fictícios.}
+\label{fig:interfaces}
+\end{figure}
 
 O procedimento preserva ações, parâmetros, estados e diagnósticos. A matriz de referência associa funções a passos e estados. Na rodada em Apple Silicon, o protocolo registrou o resumo criptográfico da lista no início e não a forneceu ao modelo; sua aplicação à coleta anterior é retrospectiva. Uma tentativa registra a ação proposta; \textit{exercitar} requer observar o efeito da operação, e \textit{verificar} exige confrontá-lo com uma expectativa fundamentada. A classificação automática orienta a inspeção, pois a ação ou a asserção encontrada pode se referir a outra propriedade.
 
-\subsection{Ambiente de inferência e recursos disponíveis}
-O modelo local de 27 bilhões de parâmetros utiliza os pesos \path{Qwen3.8-27B-UD-IQ1_M.gguf}, quantização IQ1\_M e projetor visual BF16, sob o nome de configuração \path{qwen3.8-vl-27b-iq1m-64k}. O servidor llama.cpp b10819 opera com Vulkan, uma posição de atendimento (\textit{slot}) para uma requisição de inferência por vez, contexto configurado de 65.536 tokens, cache de chaves e valores (KV) em Q8 e \textit{Flash Attention}~\cite{ggml2026llama}. A máquina utiliza Windows, Ryzen 7 7800X3D, Radeon RX 9070 XT com 16 GB de memória gráfica e 32 GB de RAM. A exploração e os testes são executados por Playwright com Chromium.
+\subsection{Escolha e preparação do ambiente}
+Os modelos Qwen foram usados por aceitar texto e imagens, o que permite combinar a estrutura da página com capturas da interface. O llama.cpp~\cite{ggml2026llama} mantém a inferência na própria máquina, permite configurar pesos e contexto e usa a aceleração disponível em cada equipamento. O servidor foi iniciado em endereço local com o arquivo de pesos GGUF e o projetor visual correspondente. O E2P recebeu o endereço do serviço e o alias do modelo.
 
-A segunda configuração utiliza macOS, Apple M4 com 16 GB de memória unificada, Qwen3-VL de 4 bilhões de parâmetros em Q4\_K\_M, projetor visual Q8 e contexto reservado de 16.384 tokens. A inferência usa llama.cpp com Metal. A seleção de perfil considera memória recuperável pelo sistema e o limite de trabalho informado pelo servidor. A quantização e o contexto reservado influenciam o orçamento de memória de pesos, cache e processamento visual. O contexto efetivamente usado depende da etapa e das evidências selecionadas.
+No Windows, a máquina tinha Ryzen 7 7800X3D, Radeon RX 9070 XT com 16 GB de memória gráfica e 32 GB de RAM. O llama.cpp b10819 usou Vulkan com Qwen3.8 de 27 bilhões de parâmetros em IQ1\_M (\path{Qwen3.8-27B-UD-IQ1_M.gguf}) e projetor BF16. A quantização reduz a memória dos pesos e deixa espaço para o processamento visual e o cache. O servidor foi configurado para 65.536 tokens, cache de chaves e valores (KV) em Q8, \textit{Flash Attention} e uma requisição por vez.
+
+A configuração complementar investiga a execução em um Mac com Apple M4 e 16 GB de memória unificada. O servidor usa Metal, Qwen3-VL de 4 bilhões de parâmetros em Q4\_K\_M, projetor Q8, cache KV em Q8 e 16.384 tokens de contexto. A seleção do perfil considerou a memória recuperável pelo macOS e o limite de trabalho informado pelo Metal. Na coleta, havia cerca de 3,2 GiB recuperáveis, abaixo do mínimo de 7 GiB do perfil de 8 bilhões de parâmetros.
+
+Foi usado o mesmo motor de navegador para explorar e reexecutar os testes nas duas plataformas. O Playwright~\cite{microsoft2026playwright} opera os controles e registra DOM, capturas e diagnósticos. A preparação do E2P usa \texttt{npm ci} para instalar as dependências e \texttt{npx playwright install chromium} para obter o Chromium correspondente. Os exemplos estáticos foram servidos localmente. Para preparar o TodoMVC React, instalam-se as dependências do exemplo, executa-se \texttt{npm run build} e serve-se o resultado com \texttt{npm run serve}. Cada tentativa abriu um contexto novo no navegador.
 
 O orçamento nominal das explorações iniciais é de 20 ações e 180 segundos nas duas configurações. A profundidade depende das escolhas, da inferência, da resposta do alvo e da preparação das evidências. O relógio da página é isolado durante as decisões para reduzir a interferência da latência em interfaces temporizadas.
 
@@ -142,11 +192,8 @@ A implementação é submetida à suíte interna e a verificações de navegador
 
 As ações associadas a exceções são repetidas em sessões limpas. A coleta em Apple Silicon foi conferida por inspeção e ensaios dirigidos no Chromium em Windows. Repetiram-se interações de formulário, áudio, cartões e tarefas e reexecutou-se a suíte dos cartões em dois estados de implementação. Em duas rodadas, pares de agentes em contextos separados julgaram as mesmas dez alegações com passos, estados, diagnósticos e código. Na segunda rodada, o pacote foi reordenado e a informação de retenção foi omitida. Ambas as rodadas ocultaram os vereditos originais e o parecer do outro agente. Mediram-se concordância observada e kappa de Cohen.
 
-O repositório do E2P\footnote{\url{https://github.com/pieceofhell/action-e2e}. A revisão \texttt{f7df0df} identifica o suplemento da coleta no M4.} registra configurações, arquivos-fonte, protocolos e evidências. O comando \texttt{evaluate:corpus} reproduz o inventário estrutural; \texttt{evaluate:functions} refaz a classificação automática a partir das trajetórias. Os ensaios de navegador examinam as operações e propriedades separadamente.
-
-
-\subsection{Comparação pareada de políticas de exploração}
-Para investigar a contribuição das escolhas do modelo, o protocolo congelado comparou o perfil local de 27B com a escolha uniforme com semente entre as ações elegíveis do mesmo catálogo. Houve três pares por alvo em Form Validator, Music Player, Expense Tracker e Memory Cards, com ordem das condições sorteada dentro do par. Cada tentativa iniciou um contexto limpo, com o mesmo navegador, inspeção estática, política de acesso, executor, isolamento do relógio e orçamento nominal de 10 ações concluídas e 60 segundos. O modelo escolheu ações e parâmetros a partir da interface. A referência aleatória usou entradas sintéticas predefinidas. Assim, o contraste compreende a política de escolha e de preenchimento.
+\subsection{Comparação do E2P com a seleção uniforme}
+Para investigar a contribuição das escolhas do modelo, o experimento comparou o E2P com uma referência que sorteava ações elegíveis do mesmo catálogo usando uma semente. Houve três pares por alvo em Form Validator, Music Player, Expense Tracker e Memory Cards, com ordem das condições sorteada dentro do par. Cada tentativa iniciou um contexto limpo, com o mesmo navegador, inspeção estática, regras de acesso, executor, isolamento do relógio e orçamento nominal de 10 ações concluídas e 60 segundos. No E2P, o modelo de 27B escolheu ações e parâmetros a partir da interface. A referência experimental usou entradas sintéticas predefinidas. A comparação, portanto, abrange a escolha da ação e de seus parâmetros.
 
 O avaliador registrou transições no DOM segundo sete regras definidas antes da coleta. Elas abrangem validação de Username na submissão, faixa anterior e seguinte, criação com saldo e restauração de lançamento, criação e restauração de cartão. Cada regra contou no máximo uma vez por tentativa. O mesmo gerador compilou passos observados e asserções para reexecução em sessões limpas. Os oráculos do avaliador ficaram fora do contexto do explorador. Tempos e ações incluem tentativas sem funções alcançadas.
 
@@ -157,7 +204,7 @@ O E2P usa Node.js e Express, Cheerio para inspeção estática e Playwright para
 O adaptador atende diferentes provedores; as explorações avaliadas usam llama.cpp diretamente. No modo convidado, capturas podem complementar o modelo de objetos do documento (\textit{Document Object Model}, DOM) quando o provedor suporta visão. O envio ao modelo é controlado separadamente do registro da imagem. O modo autenticado é uma prova de conceito somente para leitura, com referências a segredos por variáveis de ambiente, sessões isoladas e quarentena de artefatos; vídeos e rastros ficam desabilitados nesse modo.
 
 \subsection{Exploração limitada e representação de estado}
-A cada observação, o explorador constrói um catálogo de controles com identificadores, nomes acessíveis e operações admitidas. O modelo escolhe nesse catálogo, e o executor resolve o controle correspondente. Respostas estruturadas em JSON e decisões inválidas recebem correção limitada. A política de participação obrigatória do modelo (\textit{AI-first}) interrompe a progressão quando falta uma decisão válida, preservando a evidência parcial.
+A exploração no E2P é conduzida pelo modelo. A cada observação, o explorador reúne os controles disponíveis e as operações admitidas. O modelo decide qual ação realizar e com quais parâmetros, em uma resposta estruturada em JSON. O executor valida a decisão, localiza o controle e aplica a ação no navegador. Se a decisão continuar inválida após as tentativas de correção, a exploração termina e conserva as observações já registradas.
 
 Objetivos QA derivados da inspeção contextualizam entrada, seleção, navegação, validação, temporização, persistência e cálculo. Esperas explícitas são limitadas a 12 segundos. Uma recarga depende de indícios de persistência e mudança anterior. Essas oportunidades orientam a descoberta. A comprovação exige observar o efeito correspondente.
 
@@ -287,7 +334,7 @@ Questão & Evidência & Limite \\
 QP1 & Na comparação, 12 efeitos com modelo e seis com a seleção uniforme. & Sete funções foram selecionadas no conjunto. O ganho concentrou-se no Expense Tracker. \\
 QP2 & Exceções reproduzíveis no player e nos cartões. As alegações de formulário exigiram conferência da expectativa. & Concordância entre agentes medida em dez alegações. Acurácia requer referência externa. \\
 QP3 & Os pares controlados distinguiram alterações por asserções ligadas à propriedade. & Os oráculos dirigidos avaliam as verificações escolhidas pelo avaliador. \\
-QP4 & Execução em Windows e M4. A comparação de políticas mediu alcance e tempo no Windows. & Efeitos isolados de hardware, quantização e contexto seguem em aberto. \\
+QP4 & Execução em Windows e M4. A comparação com a seleção uniforme mediu alcance e tempo no Windows. & Efeitos isolados de hardware, quantização e contexto seguem em aberto. \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -307,7 +354,7 @@ A contribuição do E2P é conectar a iniciativa exploratória de modelos locais
 
 Em relação aos agentes web discutidos na literatura, o trabalho examina a iniciativa anterior à especificação de uma tarefa; em relação à geração de testes, acompanha a origem e a conservação do oráculo. O caso do formulário evidencia por que explorar, reproduzir e julgar uma violação são atividades complementares. A resposta ao problema de pesquisa é, assim, uma capacidade inicial observada em operações delimitadas, apoiada por mecanismos que permitem conferir os resultados e recusar expectativas sem fundamento.
 
-Na comparação pareada, o modelo alcançou funções adicionais no Expense Tracker e apresentou maior tempo de exploração. A avaliação futura pode comparar a política com um seletor orientado à novidade, ampliar o corpus e colher julgamentos humanos independentes sobre as alegações.
+Na comparação pareada, o modelo alcançou funções adicionais no Expense Tracker e apresentou maior tempo de exploração. A avaliação futura pode usar um seletor orientado à novidade como referência experimental, ampliar o corpus e colher julgamentos humanos independentes sobre as alegações.
 
 O JEV, da TypeSafe, é uma possibilidade de continuidade para decisões estruturadas, a avaliar por concordância com julgamentos humanos e custo de execução~\cite{typesafe2026jev}.
 
@@ -317,5 +364,6 @@ Outra direção é comparar máquinas e configurações de inferência conforme 
 A ferramenta Codex, da OpenAI, foi utilizada na revisão e atualização das diferentes seções deste artigo: organização textual, tradução do resumo, conferência bibliográfica, confronto com código e artefatos experimentais e formatação LaTeX. Registros de implementação e avaliação também incluem operações assistidas por IA. A definição do problema e das questões de pesquisa, as escolhas metodológicas e a interpretação das evidências integram a contribuição intelectual pela qual o autor responde; a ferramenta oferece sugestões e realiza operações de apoio nessas atividades.
 
 \bibliographystyle{sbc}
+\nocite{franco2026e2p}
 \bibliography{sbc-template}
 \end{document}

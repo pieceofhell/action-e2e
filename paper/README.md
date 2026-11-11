@@ -9,12 +9,13 @@
 | Avaliação complementar, 08/11/2026, preservada | [PDF](versions/2026-11-08-complementar/article.pdf) | [main.tex](versions/2026-11-08-complementar/main.tex) | Segunda configuração local, análise da matriz de funções e verificação da suíte dos cartões. |
 | Revisão por agentes, 08/11/2026, preservada | [PDF](versions/2026-11-08-agentes/article.pdf) | [main.tex](versions/2026-11-08-agentes/main.tex) | Protocolo, concordância e divergência na revisão por dois agentes. |
 | Comparação controlada, 10/11/2026, preservada | [PDF](versions/2026-11-10-controlada/article.pdf) | [main.tex](versions/2026-11-10-controlada/main.tex) | Comparação pareada com seleção uniforme, controles de criação e recarga, reteste dos cartões e síntese por questão de pesquisa. |
-| Segunda revisão por agentes, 11/11/2026 | [Artigo atual](current/article.pdf) | [main.tex](current/main.tex) | Nova rodada sobre as mesmas dez alegações, com evidências reordenadas. |
+| Segunda revisão por agentes, 11/11/2026, preservada | [PDF](versions/2026-11-11-agentes/article.pdf) | [main.tex](versions/2026-11-11-agentes/main.tex) | Nova rodada sobre as mesmas dez alegações, com evidências reordenadas. |
+| Revisão da metodologia, 11/11/2026 | [Artigo atual](current/article.pdf) | [main.tex](current/main.tex) | Funções das aplicações, capturas ilustrativas, preparação do ambiente e papel do modelo no E2P. |
 | Anteriormente publicada no GitHub | [Baseline remota](versions/remote-baseline/article.pdf) | [Fontes históricas](versions/remote-baseline/main.tex) | Preservada para continuidade do repositório. Não é o artigo de 18/10. |
 
 [versions.json](versions.json) registra hashes dos PDFs e fontes. O PDF anterior tem SHA-256 `c94145ddacaf7232c8169285b4ab7c29fc6e317643d647e7f44adfaad93b5d64`.
 
-A [avaliação controlada de 10/11](../docs/research/controlled-evaluation-20261110.md) reúne os dados e os comandos de reprodução da versão atual de 16 páginas.
+A [avaliação controlada de 10/11](../docs/research/controlled-evaluation-20261110.md) reúne os dados e os comandos de reprodução do experimento descrito no artigo atual.
 
 A [primeira rodada](../evaluation-results/apple-m4-qwen3vl4b-20261107/two-agent-review/README.md) e a [segunda rodada](../evaluation-results/dedicated-agent-review-20261111/README.md) de revisão por agentes incluem os pacotes, julgamentos e resultados de concordância. O pacote segue disponível para revisão humana.
 
