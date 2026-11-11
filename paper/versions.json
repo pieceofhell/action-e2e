@@ -97,7 +97,7 @@
   },
   {
     "date": "2026-11-11",
-    "path": "current/article.pdf",
+    "path": "versions/2026-11-11-metodologia/article.pdf",
     "sha256": "fe51e7a167b226ea02b4ea7c2e144e83e624b28ee94520f2aee611d8acc05890",
     "sources": {
       "current-exploration.tex": "18b6b60930e5265ccbce4ba230ec7fb1cb315c8f727943f07ad6fce1fcd4b618",
@@ -107,6 +107,21 @@
       "sbc.bst": "d884c6793e4ea54d13f5c751b3d6f4ea529a62d0906cd9774f2ec350b394691f",
       "figures/form-validator.png": "db20163e6384eaadeae87c8acc24cbc7e5df9c1a2f953f90b7c1ef623721a587",
       "figures/memory-cards.png": "8991a315113b545c4940fdb9300951c599b300d3200a76c6e006bd2a607d2664"
+    }
+  },
+  {
+    "date": "2026-11-11",
+    "path": "current/article.pdf",
+    "sha256": "de897db2e35c54280f750a237ba9a524435b2264b90013e093d422f1b34f8e93",
+    "sources": {
+      "current-exploration.tex": "18b6b60930e5265ccbce4ba230ec7fb1cb315c8f727943f07ad6fce1fcd4b618",
+      "main.tex": "ec34dbf09eb3b4f9e7766d2969c8bc08bec11055c3efa073cd2c88f979e58bb9",
+      "sbc-template.bib": "350ca01e0f6e345374e490b362182032512f566f4cd777c99d2888e11ff4b6fc",
+      "sbc-template.sty": "dbe513d56dde32bedc53dcf7b9efba052ff1b3b747037ed2f284f7095a91e895",
+      "sbc.bst": "d884c6793e4ea54d13f5c751b3d6f4ea529a62d0906cd9774f2ec350b394691f",
+      "figures/form-validator.png": "db20163e6384eaadeae87c8acc24cbc7e5df9c1a2f953f90b7c1ef623721a587",
+      "figures/memory-cards.png": "8991a315113b545c4940fdb9300951c599b300d3200a76c6e006bd2a607d2664",
+      "figures/e2p-run-history.png": "8012af274deb3a0a5bc785d8ced85518b869f4aa4f64c73ec55ef4591634481b"
     }
   }
 ]

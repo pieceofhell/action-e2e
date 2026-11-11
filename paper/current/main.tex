@@ -5,7 +5,7 @@
 \ifPDFTeX\usepackage[utf8]{inputenc}\fi
 \usepackage[english,brazilian]{babel}
 \usepackage{graphicx,url}
-\usepackage{tikz,booktabs,array}
+\usepackage{tikz,booktabs,array,placeins}
 \usetikzlibrary{arrows.meta,positioning}
 \sloppy
 
@@ -18,11 +18,11 @@
 \maketitle
 \begin{otherlanguage}{english}
 \begin{abstract}
-This work investigates how far local language models can conduct initial exploration of an unfamiliar web application and observe potential failures. E2P connects project inspection, a bounded action catalogue, browser observations, and test generation. In a paired comparison across four applications, E2P reached 12 domain effects and an experimental baseline using seeded uniform selection reached six. The difference was concentrated in one application, with higher median exploration time for E2P. Replays confirmed all 18 effects using evaluator-defined assertions. A controlled test checked card creation and restoration and distinguished the original from two deliberately altered versions. The results characterize the scope and cost of exploration under the evaluated conditions.
+This work investigates how far local language models can explore an unfamiliar web application and observe potential failures. E2P inspects the project, lets the model choose actions in the browser, and uses the resulting observations to generate tests. In a paired experiment with four applications, we counted outcomes such as changing a music track or adding an expense. The model achieved 12 such outcomes across the runs, compared with six when each available action had an equal chance of being selected. The difference was concentrated in the expense tracker, and the model had a longer median exploration time. Replaying the tests confirmed all 18 outcomes against checks defined by the evaluator. A separate test detected deliberate changes that prevented creating or restoring a flashcard.
 \end{abstract}
 \end{otherlanguage}
 \begin{resumo}
-Este trabalho investiga até que ponto modelos de linguagem locais conseguem realizar uma exploração inicial de uma aplicação web desconhecida e observar possíveis falhas. O E2P conecta inspeção de projeto, catálogo limitado de ações, observações no navegador e geração de testes. Em uma comparação pareada em quatro aplicações, o E2P alcançou 12 efeitos de domínio e a referência experimental com seleção uniforme e semente, seis. A diferença concentrou-se em uma aplicação, com maior tempo mediano de exploração para o E2P. Reexecuções confirmaram os 18 efeitos com asserções definidas pelo avaliador. Um teste controlado verificou a criação e a restauração de cartão e distinguiu o original de duas versões alteradas deliberadamente. Os resultados caracterizam alcance e custo da exploração nas condições avaliadas.
+Este trabalho investiga até que ponto modelos de linguagem locais conseguem explorar uma aplicação web desconhecida e observar possíveis falhas. O E2P inspeciona o projeto, usa o modelo para escolher ações no navegador e gera testes a partir do que foi observado. Em um experimento pareado com quatro aplicações, foram contados resultados como trocar uma faixa ou registrar uma despesa. O modelo alcançou 12 desses resultados ao longo das execuções, ante seis quando todas as ações disponíveis tinham a mesma chance de ser sorteadas. A diferença concentrou-se no controle de despesas, e o tempo mediano de exploração foi maior com o modelo. A reexecução dos testes confirmou os 18 resultados com verificações definidas pelo avaliador. Um teste separado detectou alterações deliberadas que impediam criar ou restaurar um cartão de estudo.
 \end{resumo}
 
 \section{Introdução}\label{sec:intro}
@@ -30,9 +30,19 @@ Testes ponta a ponta (\textit{End-to-End}, E2E) exercitam jornadas de uso sobre 
 
 Modelos de linguagem de grande porte (\textit{Large Language Models}, LLMs) têm sido investigados em geração de testes, reprodução de defeitos e apoio à manutenção de software~\cite{wang2024survey,kang2023libro}. Entretanto, uma resposta textual plausível não comprova que controles existem, que uma jornada foi executada ou que uma expectativa é correta. Estudos de agentes web evidenciam dificuldades na conclusão de tarefas realistas~\cite{zhou2024webarena,drouin2024workarena}. Em QA, essas dificuldades se somam ao risco de transformar um comportamento normal em relato de defeito.
 
-Neste trabalho, \textit{orientado por ações} caracteriza o papel do modelo na orquestração: a partir da observação da aplicação, ele escolhe uma operação em um catálogo explícito, executada e verificada por ferramentas. O protótipo Action E2E Prototype (E2P) integra um modelo existente a documentação e trechos de código, estado estruturado da interface, percepção visual opcional, ações limitadas e recursos de revisão humana. Seu propósito é apoiar a preparação de testes e a análise de evidências em aplicações web. A avaliação utiliza aplicações de pequeno porte com funções identificáveis, permitindo examinar como as decisões do modelo se relacionam com o comportamento observado.
+No Action E2E Prototype (E2P), a exploração é \textit{orientada por ações}. A cada observação, o protótipo apresenta ao modelo um catálogo de operações disponíveis no estado atual da página. O catálogo indica o controle e o que se pode fazer com ele, como clicar em um botão ou link, preencher um campo, selecionar uma opção ou pressionar Enter. Conforme o estado, o catálogo também pode oferecer uma espera limitada ou uma recarga. O Playwright executa a ação escolhida no Chromium e registra o estado resultante. Além da interface, o modelo recebe documentação, trechos de código e, quando habilitadas, capturas de tela. O protótipo usa essas evidências para apoiar a preparação de testes e a revisão humana.
 
-O problema de pesquisa é: \textit{até que ponto um modelo de IA consegue realizar uma exploração inicial de uma aplicação web desconhecida e, nesse processo, observar possíveis falhas?} O objetivo geral é investigar essa capacidade por meio do E2P, que conecta decisões do modelo à execução real da aplicação. Os objetivos específicos são: (i) reconhecer funções a partir de documentação, código e interface; (ii) selecionar e executar ações relacionadas ao propósito do produto; (iii) registrar estados e evidências que permitam revisar a trajetória; e (iv) analisar hipóteses de falha e os mecanismos utilizados para verificá-las.
+A investigação examina \textit{até que ponto um modelo de IA consegue realizar uma exploração inicial de uma aplicação web desconhecida e, nesse processo, observar possíveis falhas}. O objetivo geral é investigar essa capacidade por meio do E2P, que conecta decisões do modelo à execução real da aplicação. Os objetivos específicos são (i) reconhecer funções a partir de documentação, código e interface, (ii) selecionar e executar ações relacionadas ao propósito do produto, (iii) registrar estados e evidências que permitam revisar a trajetória e (iv) analisar hipóteses de falha e os mecanismos utilizados para verificá-las.
+
+A Figura~\ref{fig:e2p-ui} mostra como o histórico do E2P reúne as etapas de uma execução sobre o Memory Cards.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.80\linewidth]{figures/e2p-run-history.png}
+\caption{Histórico do E2P com inspeção, exploração, critérios de aceitação e testes gerados para o Memory Cards.}
+\label{fig:e2p-ui}
+\end{figure}
+\FloatBarrier
 
 A contribuição é o E2P, um instrumento local que torna rastreável o percurso entre decisão do modelo, ação executada, evidência e asserção. As trajetórias mostram operações iniciadas sem roteiro e estados nos quais a instrumentação captura falhas reproduzíveis. Os ensaios de navegador demonstram em que casos as asserções distinguem alterações controladas e preservam a expectativa aprovada, assim como a diferença entre um teste aprovado e uma função efetivamente verificada.
 
@@ -56,11 +66,9 @@ LIBRO gera testes de reprodução a partir de relatos de defeitos e utiliza pós
 
 Ferreira et al.~\cite{ferreira2025acceptance} apresentam um estudo industrial com geração de cenários Gherkin a partir de histórias de usuário e conversão para testes Cypress usando HTML. Os cenários foram considerados úteis em 95\% das avaliações; 60\% dos testes puderam ser utilizados como gerados, enquanto os demais exigiram ajustes, nova geração ou descarte. Esse resultado apoia o uso de artefatos intermediários revisáveis. Diferentemente daquele estudo, o E2P precisa inferir oportunidades de teste de um projeto e de sua execução, sem pressupor um conjunto completo de histórias de usuário.
 
-Panta combina análise estática de fluxo e cobertura dinâmica para orientar iterativamente a geração de testes unitários~\cite{gu2026panta}. TestWeaver usa recortes de programa, testes relacionados e anotações de execução para fornecer contexto dirigido ao modelo~\cite{le2026testweaver}. Essas abordagens motivam o uso de sinais verificáveis e de contexto selecionado. No E2P, a análise se concentra nas funções de interface exercitadas e em seus resultados observáveis.
+Um desafio comum é selecionar evidências de execução que orientem a geração de testes. No nível unitário, Panta usa lacunas de cobertura para orientar novas tentativas~\cite{gu2026panta}. Na geração de testes de regressão, TestWeaver seleciona trechos de código e estados de execução relevantes para uma linha-alvo~\cite{le2026testweaver}. No E2P, a evidência relevante é a mudança observável depois de uma ação na interface, como a atualização do saldo após registrar uma despesa. A trajetória registra essa relação para que ela possa fundamentar um caso de teste.
 
-GUISpector verifica requisitos em linguagem natural sobre protótipos de interface com um agente multimodal e disponibiliza resultados para supervisão~\cite{kolthoff2025guispector}. O E2P compartilha o interesse na rastreabilidade entre requisito e trajetória, mas também investiga a descoberta dos próprios casos. Isso torna a procedência da expectativa um problema central: inferir um requisito exige cautela adicional em relação a verificar um requisito fornecido.
-
-SpecOps decompõe o teste de agentes de interface gráfica (\textit{Graphical User Interface}, GUI) em geração, preparação, execução e validação~\cite{ahmed2026specops}. Seu objeto são agentes de IA em ambientes reais, enquanto o E2P avalia aplicações web. A separação dos estágios orienta a arquitetura do protótipo e a identificação da origem de cada evidência.
+A trajetória observada também precisa ser interpretada à luz de uma expectativa. O GUISpector parte de requisitos em linguagem natural e os traduz em trajetórias de verificação em protótipos de interface~\cite{kolthoff2025guispector}. O E2P parte da exploração e registra a origem de cada expectativa proposta para permitir sua revisão. A separação entre preparação, execução e validação também aparece no SpecOps, cujo objeto de teste são agentes que operam interfaces~\cite{ahmed2026specops}. No E2P, essa separação permite distinguir o resultado observado na aplicação do julgamento sobre uma possível falha.
 
 \subsection{Posicionamento do trabalho}
 O E2P investiga a iniciativa do agente antes da definição de uma tarefa de teste. A exploração conecta as decisões do modelo à aplicação em execução e registra a trajetória que poderá fundamentar cenários e hipóteses. A análise examina o alcance funcional das interações e a procedência da expectativa usada para verificá-las.
@@ -69,14 +77,24 @@ O E2P investiga a iniciativa do agente antes da definição de uma tarefa de tes
 \subsection{Delineamento e questões de pesquisa}
 A pesquisa é aplicada e exploratória, centrada na atuação do modelo dentro do E2P. A inspeção do projeto e a observação da interface fornecem o contexto para escolher ações, acompanhar consequências e propor verificações e hipóteses.
 
-As questões de pesquisa são: \textbf{QP1}, quais funcionalidades o modelo reconhece e consegue exercitar durante uma exploração inicial; \textbf{QP2}, quais evidências permitem identificar possíveis falhas da aplicação; \textbf{QP3}, como os mecanismos de validação do E2P preservam a relação entre ação, resultado e expectativa; e \textbf{QP4}, como as condições de execução e os recursos computacionais delimitam a profundidade alcançada. O foco está na instância atual do protótipo e nas atividades que ela torna executáveis.
+Quatro questões delimitam a análise da instância atual do protótipo.
+\begin{description}
+\setlength{\itemsep}{0.2em}
+\setlength{\parsep}{0pt}
+\item[QP1] Quais funcionalidades o modelo reconhece e consegue exercitar durante uma exploração inicial?
+\item[QP2] Quais evidências permitem identificar possíveis falhas da aplicação?
+\item[QP3] Como os mecanismos de validação do E2P preservam a relação entre ação, resultado e expectativa?
+\item[QP4] Como as condições de execução e os recursos computacionais delimitam a profundidade alcançada?
+\end{description}
 
 A avaliação articula três fontes de evidência: caracterização das aplicações e inspeção de artefatos; explorações com configuração mantida fixa em cada rodada; e verificações de navegador sobre propriedades determinadas. Essa organização separa a iniciativa exploratória da capacidade de uma asserção detectar uma violação.
 
 \subsection{Aplicações utilizadas e comportamentos de interesse}
-Para observar decisões em interfaces com finalidades diferentes, foram utilizados os exemplos públicos de Vanilla Web Projects~\cite{traversy2026vanilla}. O conjunto reúne 21 aplicações: formulários, listas, buscas, jogos, reprodução de mídia e recursos de voz. A escolha permite relacionar cada ação a um propósito identificável e examinar tanto operações locais quanto comportamentos dependentes de tempo ou de serviços externos. O catálogo Dopa~\cite{pieceofhell2026dopa}, desenvolvido pelo próprio autor deste TCC, foi utilizado como cenário inicial de integração do protótipo; os exemplos públicos oferecem os casos de estudo apresentados nesta avaliação.
+O conjunto principal de aplicações foi selecionado de Vanilla Web Projects, uma coleção didática com código-fonte e demonstrações públicas~\cite{traversy2026vanilla}. As 21 aplicações podem ser servidas como arquivos estáticos, dispensam um serviço próprio no servidor e oferecem jornadas curtas, o que facilita repetir as execuções e conferir no código como cada ação produz seu resultado. Mesmo com escopo reduzido, o conjunto inclui validação de formulários, buscas, armazenamento no navegador, mídia, fala e operações dependentes de tempo.
 
-A amostra reúne aplicações estáticas sem serviço próprio no servidor. Cada exemplo possui um HTML de entrada e dois a quatro arquivos-fonte, com 118 a 372 linhas não vazias, incluindo comentários. A contagem exclui dependências, saídas geradas, mídia e minificados. Cinco aplicações usam \texttt{fetch}, quatro usam armazenamento no navegador e duas empregam APIs de fala. O alcance é avaliado por funções e efeitos observáveis.
+Cada exemplo possui um HTML de entrada e dois a quatro arquivos-fonte, com 118 a 372 linhas não vazias, incluindo comentários. A contagem exclui dependências, saídas geradas, mídia e minificados. Cinco aplicações consultam serviços externos via \texttt{fetch}, quatro usam armazenamento no navegador e duas empregam APIs de fala. Essas diferenças permitem observar operações locais e efeitos que dependem de rede ou de recursos do navegador.
+
+O Dopa, uma vitrine web fictícia para navegar por produtos, montar um carrinho e simular uma compra, serviu à integração inicial do E2P~\cite{pieceofhell2026dopa}. Os resultados experimentais deste artigo se referem às aplicações selecionadas para a avaliação.
 
 A Tabela~\ref{tab:corpus} apresenta as aplicações por finalidade predominante. As famílias organizam a leitura dos casos; capacidades como persistência e dependência de rede podem aparecer em mais de uma família. O inventário complementar associa cada aplicação a seus arquivos, medidas, comportamentos de referência e artefatos de execução.
 

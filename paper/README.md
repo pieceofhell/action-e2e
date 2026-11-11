@@ -10,7 +10,8 @@
 | Revisão por agentes, 08/11/2026, preservada | [PDF](versions/2026-11-08-agentes/article.pdf) | [main.tex](versions/2026-11-08-agentes/main.tex) | Protocolo, concordância e divergência na revisão por dois agentes. |
 | Comparação controlada, 10/11/2026, preservada | [PDF](versions/2026-11-10-controlada/article.pdf) | [main.tex](versions/2026-11-10-controlada/main.tex) | Comparação pareada com seleção uniforme, controles de criação e recarga, reteste dos cartões e síntese por questão de pesquisa. |
 | Segunda revisão por agentes, 11/11/2026, preservada | [PDF](versions/2026-11-11-agentes/article.pdf) | [main.tex](versions/2026-11-11-agentes/main.tex) | Nova rodada sobre as mesmas dez alegações, com evidências reordenadas. |
-| Revisão da metodologia, 11/11/2026 | [Artigo atual](current/article.pdf) | [main.tex](current/main.tex) | Funções das aplicações, capturas ilustrativas, preparação do ambiente e papel do modelo no E2P. |
+| Revisão da metodologia, 11/11/2026, preservada | [PDF](versions/2026-11-11-metodologia/article.pdf) | [main.tex](versions/2026-11-11-metodologia/main.tex) | Funções das aplicações, capturas ilustrativas, preparação do ambiente e papel do modelo no E2P. |
+| Revisão da introdução e metodologia, 11/11/2026 | [Artigo atual](current/article.pdf) | [main.tex](current/main.tex) | Resumos acessíveis, catálogo de ações, interface do E2P, trabalhos relacionados, questões de pesquisa e seleção das aplicações. |
 | Anteriormente publicada no GitHub | [Baseline remota](versions/remote-baseline/article.pdf) | [Fontes históricas](versions/remote-baseline/main.tex) | Preservada para continuidade do repositório. Não é o artigo de 18/10. |
 
 [versions.json](versions.json) registra hashes dos PDFs e fontes. O PDF anterior tem SHA-256 `c94145ddacaf7232c8169285b4ab7c29fc6e317643d647e7f44adfaad93b5d64`.
