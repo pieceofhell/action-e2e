@@ -111,12 +111,27 @@
   },
   {
     "date": "2026-11-11",
-    "path": "current/article.pdf",
+    "path": "versions/2026-11-11-introducao/article.pdf",
     "sha256": "de897db2e35c54280f750a237ba9a524435b2264b90013e093d422f1b34f8e93",
     "sources": {
       "current-exploration.tex": "18b6b60930e5265ccbce4ba230ec7fb1cb315c8f727943f07ad6fce1fcd4b618",
       "main.tex": "ec34dbf09eb3b4f9e7766d2969c8bc08bec11055c3efa073cd2c88f979e58bb9",
       "sbc-template.bib": "350ca01e0f6e345374e490b362182032512f566f4cd777c99d2888e11ff4b6fc",
+      "sbc-template.sty": "dbe513d56dde32bedc53dcf7b9efba052ff1b3b747037ed2f284f7095a91e895",
+      "sbc.bst": "d884c6793e4ea54d13f5c751b3d6f4ea529a62d0906cd9774f2ec350b394691f",
+      "figures/form-validator.png": "db20163e6384eaadeae87c8acc24cbc7e5df9c1a2f953f90b7c1ef623721a587",
+      "figures/memory-cards.png": "8991a315113b545c4940fdb9300951c599b300d3200a76c6e006bd2a607d2664",
+      "figures/e2p-run-history.png": "8012af274deb3a0a5bc785d8ced85518b869f4aa4f64c73ec55ef4591634481b"
+    }
+  },
+  {
+    "date": "2026-11-11",
+    "path": "current/article.pdf",
+    "sha256": "5c88232cd9f5587f300386c28e5fc83d564ec3fb35e3f2733b497274865f45d9",
+    "sources": {
+      "current-exploration.tex": "312becaec168a0855881ff2211535d375212f37e8bbd0fa805e3eb46d0c96465",
+      "main.tex": "bb12aca74e4f7793a6ee503e81d84f79a94c21532fe90ae43520c77c4606bc77",
+      "sbc-template.bib": "2d0d6b024e8822e17448bcd8500b1ea3e7dcecdd514d273c0a446031be491722",
       "sbc-template.sty": "dbe513d56dde32bedc53dcf7b9efba052ff1b3b747037ed2f284f7095a91e895",
       "sbc.bst": "d884c6793e4ea54d13f5c751b3d6f4ea529a62d0906cd9774f2ec350b394691f",
       "figures/form-validator.png": "db20163e6384eaadeae87c8acc24cbc7e5df9c1a2f953f90b7c1ef623721a587",

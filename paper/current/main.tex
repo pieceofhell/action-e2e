@@ -5,7 +5,7 @@
 \ifPDFTeX\usepackage[utf8]{inputenc}\fi
 \usepackage[english,brazilian]{babel}
 \usepackage{graphicx,url}
-\usepackage{tikz,booktabs,array,placeins}
+\usepackage{tikz,booktabs,array,placeins,float}
 \usetikzlibrary{arrows.meta,positioning}
 \sloppy
 
@@ -77,15 +77,7 @@ O E2P investiga a iniciativa do agente antes da definição de uma tarefa de tes
 \subsection{Delineamento e questões de pesquisa}
 A pesquisa é aplicada e exploratória, centrada na atuação do modelo dentro do E2P. A inspeção do projeto e a observação da interface fornecem o contexto para escolher ações, acompanhar consequências e propor verificações e hipóteses.
 
-Quatro questões delimitam a análise da instância atual do protótipo.
-\begin{description}
-\setlength{\itemsep}{0.2em}
-\setlength{\parsep}{0pt}
-\item[QP1] Quais funcionalidades o modelo reconhece e consegue exercitar durante uma exploração inicial?
-\item[QP2] Quais evidências permitem identificar possíveis falhas da aplicação?
-\item[QP3] Como os mecanismos de validação do E2P preservam a relação entre ação, resultado e expectativa?
-\item[QP4] Como as condições de execução e os recursos computacionais delimitam a profundidade alcançada?
-\end{description}
+As questões de pesquisa são: \textbf{QP1}, quais funcionalidades o modelo reconhece e consegue exercitar durante uma exploração inicial; \textbf{QP2}, quais evidências permitem identificar possíveis falhas da aplicação; \textbf{QP3}, como os mecanismos de validação do E2P preservam a relação entre ação, resultado e expectativa; e \textbf{QP4}, como as condições de execução e os recursos computacionais delimitam a profundidade alcançada. O foco está na instância atual do protótipo e nas atividades que ela torna executáveis.
 
 A avaliação articula três fontes de evidência: caracterização das aplicações e inspeção de artefatos; explorações com configuração mantida fixa em cada rodada; e verificações de navegador sobre propriedades determinadas. Essa organização separa a iniciativa exploratória da capacidade de uma asserção detectar uma violação.
 
@@ -208,7 +200,9 @@ A exploração é examinada por ações concluídas, funções reconhecidas, mud
 
 A implementação é submetida à suíte interna e a verificações de navegador com versões de referência e cópias modificadas dos alvos. São avaliadas mudança de faixa, atualização de saldo e armazenamento, além da preservação de um valor esperado em formulário de controle com regra explícita de normalização. Em cada caso, a mesma suíte é executada no original e na cópia alterada; o efeito da alteração é conferido separadamente no navegador. Esses ensaios verificam a resposta das asserções, enquanto as explorações examinam as decisões do modelo.
 
-As ações associadas a exceções são repetidas em sessões limpas. A coleta em Apple Silicon foi conferida por inspeção e ensaios dirigidos no Chromium em Windows. Repetiram-se interações de formulário, áudio, cartões e tarefas e reexecutou-se a suíte dos cartões em dois estados de implementação. Em duas rodadas, pares de agentes em contextos separados julgaram as mesmas dez alegações com passos, estados, diagnósticos e código. Na segunda rodada, o pacote foi reordenado e a informação de retenção foi omitida. Ambas as rodadas ocultaram os vereditos originais e o parecer do outro agente. Mediram-se concordância observada e kappa de Cohen.
+As ações associadas a exceções são repetidas em sessões limpas. A coleta em Apple Silicon foi conferida por inspeção e ensaios dirigidos no Chromium em Windows. Repetiram-se interações de formulário, áudio, cartões e tarefas e reexecutou-se a suíte dos cartões em dois estados de implementação. Em duas rodadas, pares de agentes em contextos separados julgaram as mesmas dez alegações com passos, estados, diagnósticos e código. Na segunda rodada, o pacote foi reordenado e a informação de retenção foi omitida. Ambas as rodadas ocultaram os vereditos originais e o parecer do outro agente.
+
+A concordância observada é a proporção de alegações que receberam o mesmo rótulo dos dois agentes. O kappa de Cohen (\(\kappa\)) ajusta essa proporção pela concordância esperada ao acaso, estimada pela frequência com que cada agente usa cada rótulo~\cite{cohen1960agreement}. As duas medidas se complementam: a primeira mostra quantos julgamentos coincidiram e a segunda leva em conta que os agentes podem coincidir frequentemente só por usarem muito a mesma categoria. O kappa foi escolhido para comparar dois avaliadores que aplicam categorias tratadas sem ordem.
 
 \subsection{Comparação do E2P com a seleção uniforme}
 Para investigar a contribuição das escolhas do modelo, o experimento comparou o E2P com uma referência que sorteava ações elegíveis do mesmo catálogo usando uma semente. Houve três pares por alvo em Form Validator, Music Player, Expense Tracker e Memory Cards, com ordem das condições sorteada dentro do par. Cada tentativa iniciou um contexto limpo, com o mesmo navegador, inspeção estática, regras de acesso, executor, isolamento do relógio e orçamento nominal de 10 ações concluídas e 60 segundos. No E2P, o modelo de 27B escolheu ações e parâmetros a partir da interface. A referência experimental usou entradas sintéticas predefinidas. A comparação, portanto, abrange a escolha da ação e de seus parâmetros.
@@ -240,14 +234,14 @@ Um papel autor propõe hipóteses a partir da trajetória; um papel crítico exa
 
 O coletor registra diálogos nativos vinculados à ação, permitindo observar mensagens exibidas fora do DOM. Entradas numéricas fictícias exigem um perfil descartável local explícito. Seus valores respeitam os limites e o incremento declarados no HTML; credenciais continuam sujeitas à política de acesso.
 
-O histórico preserva etapas, erros, testes, capturas e hipóteses em \texttt{run-log.json} e artefatos associados. A interface permite registrar revisões humanas com justificativa e conservar as decisões anteriores. Até 20 revisões recentes por caminho de projeto podem contextualizar os papéis autor e crítico. Essa recuperação de contexto complementa a evidência da execução corrente, sem atualizar os pesos do modelo.
+O histórico preserva etapas, erros, testes, capturas e hipóteses em \texttt{run-log.json} e artefatos associados. A interface permite registrar revisões humanas com justificativa e conservar as decisões anteriores. Até 20 revisões recentes por caminho de projeto podem contextualizar os papéis autor e crítico. Essa recuperação complementa a evidência da execução corrente, sem atualizar os pesos do modelo. O efeito de fornecer essas revisões ao modelo permanece por medir. A Seção~\ref{sec:paired-results} apresenta um ciclo observado de análise das evidências, ajuste do explorador e nova execução.
 
 \subsection{Instrumentação para avaliação}
 O módulo de caracterização associa alvos a registros e arquivos, produzindo medidas estruturais, identificação dos serviços e referências às asserções. Comportamentos de referência anotados pelo avaliador permanecem separados do resultado automático. O suplemento publica protocolos, trajetórias e verificações selecionadas, acompanhados de scripts para reproduzir os ensaios. Esse material permite conferir cada conclusão no nível da aplicação, ação e propriedade avaliada.
 
 \section{Resultados e Discussão}\label{sec:results}
 \subsection{Exploração inicial na instância atual}
-Foram registradas 14 explorações em sete aplicações no Windows e oito explorações adicionais em quatro desses alvos no Apple M4. A Tabela~\ref{tab:current} apresenta a rodada inicial no Windows. As contagens incluem ações concluídas; os efeitos permitem interpretar seu alcance.
+Foram registradas 14 explorações em sete aplicações no Windows e oito explorações adicionais em quatro desses alvos no Apple M4. A Tabela~\ref{tab:current} reúne as seis execuções iniciais no Windows. Cada linha mostra as contagens por execução, que coincidiram nas duas repetições de cada aplicativo. Um estado corresponde a uma configuração distinta da interface registrada na sessão, incluindo a tela inicial. Uma ação pode levar a um estado já registrado.
 
 \input{current-exploration.tex}
 
@@ -306,7 +300,7 @@ No ensaio de geração e execução do Memory Cards no M4, os três testes gerad
 
 Em novo controle dirigido, o compilador vinculou asserções distintas à criação e à recarga explícita. O teste conferiu a presença da mesma pergunta e resposta no cartão em ambos os passos. O mesmo arquivo passou no original e falhou em asserções diferentes nas duas cópias: imediatamente após adicionar quando a criação estava desativada e após a recarga quando a restauração estava desativada.
 
-\subsection{Resultados da comparação pareada}
+\subsection{Resultados da comparação pareada}\label{sec:paired-results}
 As 24 tentativas foram concluídas. A Tabela~\ref{tab:comparison} soma efeitos por tentativa. Cada um dos 18 efeitos contabilizados foi reconferido no navegador com a asserção correspondente.
 
 \begin{table}[ht]
@@ -327,9 +321,12 @@ Total & 21 & 12 & 6 \\
 \end{tabular}
 \end{table}
 
-O modelo teve maior alcance em três pares, todos no Expense Tracker, e empatou em nove. A diferença média foi de 0,5 efeito por par. No player, o modelo alcançou a faixa anterior e a seleção uniforme alcançou a seguinte, com a mesma contagem. O tempo mediano de exploração foi 49,25 segundos com o modelo e 4,17 com a seleção uniforme, excluindo a reexecução dos testes. Algumas operações terminaram após o orçamento nominal. Os dados indicam ganho localizado de alcance acompanhado de maior latência neste perfil.
+O modelo teve maior alcance em três pares, todos no Expense Tracker, e empatou em nove. A diferença média foi de 0,5 efeito por par. No player, o modelo alcançou a faixa anterior e a seleção uniforme alcançou a seguinte, com a mesma contagem. O tempo mediano de exploração foi 49,25 segundos com o modelo e 4,17 com a seleção uniforme, excluindo a reexecução dos testes. Algumas operações terminaram após o orçamento nominal.
 
-No Memory Cards, a coleta revelou controles de um formulário cujo painel pai estava transparente. A correção da observação excluiu esses controles enquanto o painel estava fechado. Uma rodada posterior e focal manteve as três sementes, a ordem por par e o orçamento dos cartões. O modelo criou um cartão em três de três tentativas e os três efeitos foram reconferidos. A seleção uniforme obteve zero criações. Nenhuma trajetória atingiu a restauração após recarga explícita. A rodada foi motivada pelo resultado inicial e permanece registrada separadamente.
+\begin{samepage}
+\paragraph{Ciclo de análise e reteste no Memory Cards.}
+Na comparação principal, o modelo não criou cartões em nenhuma das três tentativas. A análise dos registros revelou que o E2P oferecia os campos e o botão de criação enquanto o painel estava invisível. O explorador passou a verificar a visibilidade dos elementos ancestrais do controle para montar o catálogo. No reteste focal, com o mesmo modelo, as mesmas três sementes, a mesma ordem dos pares e o mesmo orçamento, o modelo abriu o painel, preencheu os campos e criou um cartão nas três tentativas. Os três testes de criação passaram na reexecução e a seleção uniforme permaneceu sem criações. A restauração após recarga explícita ficou fora das trajetórias observadas. O reteste foi motivado pela coleta inicial e ilustra como seus registros orientaram uma melhoria no catálogo entregue ao modelo.\par
+\end{samepage}
 
 \subsection{Observação e reprodução de falhas}
 Nas duas configurações, a instrumentação registrou no Music Player a exceção de escrita em elemento ausente durante a atualização do tempo (\texttt{currTime} e \texttt{durTime}). A conferência no navegador constatou mudança da faixa e funcionamento do comando de pausa, mesmo com a exceção. O diagnóstico, portanto, localiza uma falha na atualização de tempo, sem sustentar as alegações sobre falha de troca de faixa ou do botão de reprodução. No Memory Cards, a navegação sem cartão atingida no Windows gera uma exceção ao acessar \texttt{cardsEl[currentActiveCard]}; nenhuma ação de navegação foi concluída nas explorações do M4.
@@ -342,7 +339,7 @@ A primeira dupla de agentes concordou em nove das dez alegações (\(\kappa=0{,}
 A coleta no M4 demonstra viabilidade em uma segunda configuração local, com operações comuns e diferenças de alcance nos controles de mídia e cartões. Hardware, modelo, quantização, contexto e ambiente de execução variaram juntos. A unidade de comparação é a configuração completa. Mais memória pode permitir menor compressão dos pesos ou mais evidência por chamada; menor latência pode permitir mais decisões no mesmo intervalo. Medir esses efeitos separadamente requer registrar tokens utilizados, memória, latência e funções alcançadas enquanto se varia um fator por vez.
 
 \subsection{Respostas às questões de pesquisa}
-\begin{table}[ht]
+\begin{table}[H]
 \centering\small
 \caption{Evidências e alcance das respostas às questões de pesquisa.}
 \begin{tabular}{l>{\raggedright\arraybackslash}p{5.8cm}>{\raggedright\arraybackslash}p{5.5cm}}
@@ -356,7 +353,6 @@ QP4 & Execução em Windows e M4. A comparação com a seleção uniforme mediu 
 \bottomrule
 \end{tabular}
 \end{table}
-
 
 \section{Ameaças à Validade}\label{sec:threats}
 \textbf{Construção.} A matriz histórica cobre funções selecionadas por quem conhecia as coletas anteriores. Sua associação textual pode perder ações sem identificador e creditar efeitos alheios à função. A comparação pareada usa efeitos de domínio definidos pelo avaliador e reexecução das asserções. As contagens se restringem às funções escolhidas. As alterações controladas avaliam asserções sobre jornadas conhecidas.

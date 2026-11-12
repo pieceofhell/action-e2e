@@ -1,17 +1,16 @@
 \begin{table}[ht]
 \centering
-\caption{Explorações da instância atual: ações concluídas e estados por repetição.}
+\caption{Ações concluídas e estados registrados por execução na rodada inicial.}
 \label{tab:current}
 \small
-\begin{tabular}{lrrrr}
+\begin{tabular}{lrr}
 \toprule
- & \multicolumn{2}{c}{Ações} & \multicolumn{2}{c}{Estados}\\
-Aplicação & R1 & R2 & R1 & R2\\
+Aplicação & Ações concluídas & Estados registrados\\
 \midrule
-Expense Tracker & 5 & 5 & 4 & 4\\
-Movie Seat Booking & 17 & 17 & 18 & 18\\
-Modal Menu Slider & 8 & 8 & 4 & 4\\
+Expense Tracker & 5 & 4\\
+Movie Seat Booking & 17 & 18\\
+Modal Menu Slider & 8 & 4\\
 \bottomrule
 \end{tabular}
 \end{table}
-As seis explorações registraram 60 ações concluídas e 52 estados somados entre as tentativas. Os identificadores distinguem observações dentro de cada execução. A conferência dos arquivos confirmou que os serviços permaneceram inalterados durante a coleta.
+Somadas as duas execuções de cada aplicativo, foram concluídas 60 ações e registrados 52 estados, com a contagem de estados reiniciada a cada sessão. A conferência dos arquivos confirmou que os serviços permaneceram inalterados durante a coleta.
