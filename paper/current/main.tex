@@ -8,6 +8,7 @@
 \usepackage{tikz,booktabs,array,placeins,float}
 \usetikzlibrary{arrows.meta,positioning}
 \sloppy
+\raggedbottom
 
 \title{E2P: Exploração Inicial de Aplicações Web Orientada por Ações com Modelos de Linguagem Locais}
 \author{Henrique Oliveira da Cunha Franco\inst{1}, Humberto Torres Marques Neto\inst{1}}
@@ -26,25 +27,17 @@ Este trabalho investiga até que ponto modelos de linguagem locais conseguem exp
 \end{resumo}
 
 \section{Introdução}\label{sec:intro}
-Testes ponta a ponta (\textit{End-to-End}, E2E) exercitam jornadas de uso sobre um sistema integrado. Sua utilidade depende não apenas de executar interações, mas também de selecionar comportamentos relevantes e verificar seus resultados. Para uma aplicação web sem uma rotina de garantia de qualidade (\textit{Quality Assurance}, QA), preparar essa automação envolve entender o produto, configurar seu ambiente, explorar suas funções, especificar casos e interpretar falhas. Automatizar somente a escrita de scripts deixa parte importante desse trabalho em aberto.
+Testes ponta a ponta (\textit{End-to-End}, E2E) exercitam jornadas de uso sobre um sistema integrado, simulando interações do usuário com a aplicação~\cite{dimeglio2025e2egit}. Preparar testes web envolve selecionar comportamentos, configurar o ambiente, executar interações e avaliar seus resultados~\cite{kertusha2025webtesting}. Para uma aplicação sem uma rotina de garantia de qualidade (\textit{Quality Assurance}, QA), esse trabalho também exige compreender suas funções e especificar os casos a exercitar. Este trabalho investiga como um modelo de linguagem pode apoiar esse percurso a partir do projeto e da interface.
 
 Modelos de linguagem de grande porte (\textit{Large Language Models}, LLMs) têm sido investigados em geração de testes, reprodução de defeitos e apoio à manutenção de software~\cite{wang2024survey,kang2023libro}. Entretanto, uma resposta textual plausível não comprova que controles existem, que uma jornada foi executada ou que uma expectativa é correta. Estudos de agentes web evidenciam dificuldades na conclusão de tarefas realistas~\cite{zhou2024webarena,drouin2024workarena}. Em QA, essas dificuldades se somam ao risco de transformar um comportamento normal em relato de defeito.
 
-No Action E2E Prototype (E2P), a exploração é \textit{orientada por ações}. A cada observação, o protótipo apresenta ao modelo um catálogo de operações disponíveis no estado atual da página. O catálogo indica o controle e o que se pode fazer com ele, como clicar em um botão ou link, preencher um campo, selecionar uma opção ou pressionar Enter. Conforme o estado, o catálogo também pode oferecer uma espera limitada ou uma recarga. O Playwright executa a ação escolhida no Chromium e registra o estado resultante. Além da interface, o modelo recebe documentação, trechos de código e, quando habilitadas, capturas de tela. O protótipo usa essas evidências para apoiar a preparação de testes e a revisão humana.
+No Action E2E Prototype (E2P)~\cite{franco2026e2p}, a exploração é \textit{orientada por ações}. A cada observação, o protótipo apresenta ao modelo um catálogo de operações disponíveis no estado atual da página. O catálogo indica o controle e o que se pode fazer com ele, como clicar em um botão ou link, preencher um campo, selecionar uma opção ou pressionar Enter. Conforme o estado, o catálogo também pode oferecer uma espera limitada ou uma recarga. O Playwright executa a ação escolhida no Chromium e registra o estado resultante. Além da interface, o modelo recebe documentação, trechos de código e, quando habilitadas, capturas de tela. O protótipo usa essas evidências para apoiar a preparação de testes e a revisão humana.
 
 A investigação examina \textit{até que ponto um modelo de IA consegue realizar uma exploração inicial de uma aplicação web desconhecida e, nesse processo, observar possíveis falhas}. O objetivo geral é investigar essa capacidade por meio do E2P, que conecta decisões do modelo à execução real da aplicação. Os objetivos específicos são (i) reconhecer funções a partir de documentação, código e interface, (ii) selecionar e executar ações relacionadas ao propósito do produto, (iii) registrar estados e evidências que permitam revisar a trajetória e (iv) analisar hipóteses de falha e os mecanismos utilizados para verificá-las.
 
-A Figura~\ref{fig:e2p-ui} mostra como o histórico do E2P reúne as etapas de uma execução sobre o Memory Cards.
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=0.80\linewidth]{figures/e2p-run-history.png}
-\caption{Histórico do E2P com inspeção, exploração, critérios de aceitação e testes gerados para o Memory Cards.}
-\label{fig:e2p-ui}
-\end{figure}
-\FloatBarrier
-
 A contribuição é o E2P, um instrumento local que torna rastreável o percurso entre decisão do modelo, ação executada, evidência e asserção. As trajetórias mostram operações iniciadas sem roteiro e estados nos quais a instrumentação captura falhas reproduzíveis. Os ensaios de navegador demonstram em que casos as asserções distinguem alterações controladas e preservam a expectativa aprovada, assim como a diferença entre um teste aprovado e uma função efetivamente verificada.
+
+Para avaliar essa capacidade, foram caracterizadas as aplicações, realizadas explorações sem roteiro em Windows e Apple Silicon e comparadas, em quatro alvos, as escolhas do modelo com o sorteio de ações disponíveis. As jornadas e as verificações geradas foram conferidas em sessões limpas e em cópias com alterações controladas. O modelo alcançou mais resultados na comparação do controle de despesas e demandou maior tempo mediano de exploração. A análise também identificou expectativas sem fundamento e testes que passavam mesmo com uma função desativada, delimitando o alcance da automação obtida.
 
 \section{Referencial Teórico e Trabalhos Relacionados}\label{sec:related}
 \subsection{Da execução de interações à avaliação de comportamento}
@@ -52,7 +45,7 @@ Um caso de teste associa condições iniciais, ações e resultados esperados. U
 
 A revisão de Wang et al.~\cite{wang2024survey} organiza aplicações de LLMs em diferentes atividades de teste e destaca desafios de sua integração com outras técnicas. A distinção entre gerar entradas, produzir asserções e avaliar resultados orienta este estudo: uma melhoria em uma dessas atividades não é automaticamente transferível às demais. Em particular, medir somente quantos testes passam favorece testes permissivos, que podem permanecer verdes mesmo diante de um defeito.
 
-Na avaliação de hipóteses, distinguem-se três afirmações: uma interação ocorreu; seu efeito foi reproduzido; esse efeito viola uma expectativa justificável. As duas primeiras são observacionais. A terceira requer evidência normativa, como um requisito, uma mensagem explícita da interface ou uma regra de domínio sustentada pelo projeto. O código auxilia na explicação causal, mas não constitui sozinho uma especificação infalível: ele também pode conter o defeito investigado. Essa distinção fundamenta a análise dos falsos positivos apresentada adiante.
+Avaliar uma hipótese exige determinar se a interação ocorreu, se seu efeito foi reproduzido e se esse efeito viola uma expectativa justificável. As duas primeiras verificações dizem respeito ao comportamento observado. A terceira requer um fundamento para o comportamento esperado, como um requisito, uma mensagem explícita da interface ou uma regra de domínio sustentada pelo projeto. O código ajuda a explicar a causa do efeito, embora também possa conter o defeito investigado. A análise dos falsos positivos considera esses três aspectos.
 
 \subsection{Agentes de interface e testes baseados em uso}
 WebArena oferece aplicações e tarefas web para avaliar conclusão funcional, em vez de apenas a plausibilidade do texto produzido, e compara agentes com participantes humanos~\cite{zhou2024webarena}. WorkArena e BrowserGym enfatizam ações padronizadas, observações multimodais e tarefas de software corporativo~\cite{drouin2024workarena}. Esses trabalhos fundamentam o uso de ambientes registráveis e medidas ligadas ao comportamento efetivamente realizado. O E2P investiga a iniciativa exploratória anterior à definição de uma tarefa de teste, preservando a trajetória que poderá fundamentá-la.
@@ -71,7 +64,11 @@ Um desafio comum é selecionar evidências de execução que orientem a geraçã
 A trajetória observada também precisa ser interpretada à luz de uma expectativa. O GUISpector parte de requisitos em linguagem natural e os traduz em trajetórias de verificação em protótipos de interface~\cite{kolthoff2025guispector}. O E2P parte da exploração e registra a origem de cada expectativa proposta para permitir sua revisão. A separação entre preparação, execução e validação também aparece no SpecOps, cujo objeto de teste são agentes que operam interfaces~\cite{ahmed2026specops}. No E2P, essa separação permite distinguir o resultado observado na aplicação do julgamento sobre uma possível falha.
 
 \subsection{Posicionamento do trabalho}
-O E2P investiga a iniciativa do agente antes da definição de uma tarefa de teste. A exploração conecta as decisões do modelo à aplicação em execução e registra a trajetória que poderá fundamentar cenários e hipóteses. A análise examina o alcance funcional das interações e a procedência da expectativa usada para verificá-las.
+Os trabalhos discutidos situam a automação em diferentes momentos do teste. WebArena e WorkArena fornecem tarefas para que o agente tente concluí-las, enquanto LIBRO parte de um relato de defeito e GUISpector recebe requisitos a verificar. O E2P investiga a etapa em que ainda se procura definir o que testar. O modelo recebe o projeto e a interface, escolhe ações e usa as transições observadas para propor jornadas e hipóteses. Essa iniciativa aproxima o E2P da exploração do GPTDroid, aplicada aqui ao navegador e à preparação de testes web~\cite{zhou2024webarena,drouin2024workarena,kang2023libro,kolthoff2025guispector,liu2024gptdroid}.
+
+Partir da exploração torna necessário justificar tanto a jornada quanto o resultado esperado. O E2P registra a ação escolhida, o controle operado e o estado resultante e mantém essa evidência associada ao critério e à asserção gerada. A avaliação examina se o comportamento foi alcançado, se a expectativa tem fundamento e se o teste detecta sua violação. Os pares com alterações controladas e a revisão das alegações permitem localizar falhas nessa relação.
+
+O escopo do estudo é a exploração inicial com modelos locais em aplicações pequenas, com funções identificáveis. As medidas de alcance e custo descrevem as configurações avaliadas. A contribuição para a preparação de testes está em permitir examinar o percurso completo entre a decisão exploratória e a verificação executável, inclusive quando a trajetória é curta, o critério precisa ser revisto ou a asserção é insuficiente.
 
 \section{Metodologia}\label{sec:method}
 \subsection{Delineamento e questões de pesquisa}
@@ -90,7 +87,7 @@ O Dopa, uma vitrine web fictícia para navegar por produtos, montar um carrinho 
 
 A Tabela~\ref{tab:corpus} apresenta as aplicações por finalidade predominante. As famílias organizam a leitura dos casos; capacidades como persistência e dependência de rede podem aparecer em mais de uma família. O inventário complementar associa cada aplicação a seus arquivos, medidas, comportamentos de referência e artefatos de execução.
 
-\begin{table}[ht]
+\begin{table}[H]
 \centering
 \caption{Aplicações utilizadas e comportamentos de interesse para exploração.}
 \label{tab:corpus}
@@ -137,11 +134,13 @@ Visibilidade dos painéis, mudança de posição e indicação da ordem correta.
 \bottomrule
 \end{tabular}
 \end{table}
+\FloatBarrier
 
+\clearpage
 \subsection{Exploração e coleta de evidências}
-Na exploração inicial, o modelo recebe documentação e trechos selecionados de código, estado estruturado da interface e, quando habilitadas, imagens da página. Uma aplicação é considerada desconhecida para a sessão quando seu projeto é apresentado sem sequência de passos ou descrição de defeito a procurar; a definição se refere ao contexto fornecido durante a avaliação. O E2P disponibiliza controles observados em um catálogo de ações. O modelo escolhe uma operação e seus parâmetros; depois da execução, uma nova observação registra a mudança e orienta a próxima decisão. A Figura~\ref{fig:pipeline} apresenta o processo.
+Na exploração inicial, o modelo recebe documentação, trechos de código, o estado estruturado da interface e imagens quando habilitadas. A aplicação é considerada desconhecida para a sessão por ser apresentada sem roteiro ou descrição de defeito. O modelo escolhe ações e parâmetros no catálogo de controles observados e recebe o estado resultante para decidir o próximo passo. A Figura~\ref{fig:pipeline} apresenta o processo.
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[
 stage/.style={draw,rounded corners=3pt,align=center,text width=4.05cm,minimum height=1.02cm,font=\small},
@@ -156,11 +155,13 @@ arrow/.style={-{Latex[length=2mm]},thick},node distance=0.48cm and 0.55cm]
 \draw[arrow] (repo)--(runtime); \draw[arrow] (runtime)--(explore);
 \draw[arrow] (explore)--(bugs); \draw[arrow] (bugs)--(flows);
 \draw[arrow] (flows)--(tests); \draw[arrow] (tests.south)|-(history.west);
-\draw[arrow] (bugs.south)|-(history.east);
+\draw[arrow,dashed] (bugs.south)|-node[pos=0.25,right,font=\scriptsize]{registro}(history.east);
 \end{tikzpicture}
 \caption{Exploração inicial e transformação das observações em artefatos revisáveis.}
 \label{fig:pipeline}
 \end{figure}
+
+As setas contínuas indicam a sequência de elaboração dos testes. A seta tracejada indica o arquivamento das hipóteses para revisão, da qual a continuidade pode depender. A compilação e a execução acrescentam seus próprios resultados ao histórico.
 
 A validação inclui duas explorações por aplicação em Expense Tracker, Movie Seat Booking e Modal Menu Slider, alternando os alvos entre repetições. Os casos permitem investigar entrada tipada e cálculo, seleção com persistência e ciclo de painéis, respectivamente. O perfil de acesso é convidado, com dados fictícios e contexto de navegador isolado em cada tentativa. A implementação dos serviços é identificada por resumos criptográficos (\textit{hashes}) e mantida fixa durante a coleta.
 
@@ -213,6 +214,15 @@ O avaliador registrou transições no DOM segundo sete regras definidas antes da
 \subsection{Serviços e preparação do ambiente}
 O E2P usa Node.js e Express, Cheerio para inspeção estática e Playwright para observação e execução~\cite{microsoft2026playwright}. A inspeção seleciona documentação e código. O alvo pode ser servido estaticamente, iniciado por comando ou acessado por uma URL existente. Cada execução mantém artefatos em diretório próprio. O isolamento do navegador limita as interações, mas a instalação e os comandos do alvo ainda podem produzir efeitos no ambiente.
 
+A interface reúne as etapas e permite consultar seus artefatos. A Figura~\ref{fig:e2p-ui} mostra o histórico de uma execução sobre o Memory Cards, com os painéis de inspeção, exploração, critérios de aceitação e testes gerados.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.80\linewidth]{figures/e2p-run-history.png}
+\caption{Histórico do E2P com as etapas e os testes de uma execução sobre o Memory Cards.}
+\label{fig:e2p-ui}
+\end{figure}
+
 O adaptador atende diferentes provedores; as explorações avaliadas usam llama.cpp diretamente. No modo convidado, capturas podem complementar o modelo de objetos do documento (\textit{Document Object Model}, DOM) quando o provedor suporta visão. O envio ao modelo é controlado separadamente do registro da imagem. O modo autenticado é uma prova de conceito somente para leitura, com referências a segredos por variáveis de ambiente, sessões isoladas e quarentena de artefatos; vídeos e rastros ficam desabilitados nesse modo.
 
 \subsection{Exploração limitada e representação de estado}
@@ -244,6 +254,8 @@ O módulo de caracterização associa alvos a registros e arquivos, produzindo m
 Foram registradas 14 explorações em sete aplicações no Windows e oito explorações adicionais em quatro desses alvos no Apple M4. A Tabela~\ref{tab:current} reúne as seis execuções iniciais no Windows. Cada linha mostra as contagens por execução, que coincidiram nas duas repetições de cada aplicativo. Um estado corresponde a uma configuração distinta da interface registrada na sessão, incluindo a tela inicial. Uma ação pode levar a um estado já registrado.
 
 \input{current-exploration.tex}
+
+Na inspeção do Expense Tracker, o modelo reconheceu registro e remoção de lançamentos, cálculo de saldo e armazenamento local. A jornada subsequente permite conferir quais dessas funções foram exercitadas.
 
 Nas duas explorações do registro financeiro, o modelo preencheu a descrição \textit{Lunch}, informou 15,00, confirmou o formulário e recarregou a página. O histórico manteve o lançamento e o saldo observado foi 15,00. A trajetória alcançou, assim, criação e restauração de estado de domínio. O catálogo informou os limites numéricos e o incremento aceito pelo campo, permitindo que o modelo escolhesse um valor sintético compatível com a validação nativa.
 
@@ -289,7 +301,7 @@ Propriedade & Diferença introduzida na cópia & Referência & Alterada\\
 Identidade da faixa & Desativar a ação de faixa anterior & Passa & Falha\\
 Saldo do lançamento & Desativar a atualização do saldo & Passa & Falha\\
 Lançamento após recarga & Desativar o armazenamento local & Passa & Falha\\
-Valor aprovado no critério & Produzir 42 quando o requisito exige 99 & Passa & Falha\\
+Valor aprovado no critério & Produzir 42 quando se exige 99 & Passa & Falha\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -303,7 +315,7 @@ Em novo controle dirigido, o compilador vinculou asserções distintas à criaç
 \subsection{Resultados da comparação pareada}\label{sec:paired-results}
 As 24 tentativas foram concluídas. A Tabela~\ref{tab:comparison} soma efeitos por tentativa. Cada um dos 18 efeitos contabilizados foi reconferido no navegador com a asserção correspondente.
 
-\begin{table}[ht]
+\begin{table}[H]
 \centering\small
 \caption{Efeitos de domínio observados e reconferidos em três tentativas por condição e alvo.}
 \label{tab:comparison}
@@ -319,9 +331,11 @@ Memory Cards & 6 & 0 & 0 \\
 Total & 21 & 12 & 6 \\
 \bottomrule
 \end{tabular}
+\par\smallskip
+{\footnotesize No player, o modelo voltou a faixa e a seleção uniforme avançou.}
 \end{table}
 
-O modelo teve maior alcance em três pares, todos no Expense Tracker, e empatou em nove. A diferença média foi de 0,5 efeito por par. No player, o modelo alcançou a faixa anterior e a seleção uniforme alcançou a seguinte, com a mesma contagem. O tempo mediano de exploração foi 49,25 segundos com o modelo e 4,17 com a seleção uniforme, excluindo a reexecução dos testes. Algumas operações terminaram após o orçamento nominal.
+O modelo ganhou três pares no Expense Tracker e empatou nos demais, com diferença média de 0,5 efeito por par. As medianas de exploração foram 49,25 e 4,17 segundos, excluindo testes. Algumas ações excederam o limite nominal.
 
 \begin{samepage}
 \paragraph{Ciclo de análise e reteste no Memory Cards.}
@@ -364,20 +378,23 @@ QP4 & Execução em Windows e M4. A comparação com a seleção uniforme mediu 
 \textbf{Validade externa.} Predominam aplicações didáticas de uma origem comum, acrescidas de uma aplicação React, em modo convidado e Chromium. O porte delimita a transferência para sistemas com autenticação e persistência de servidor. Os dois perfis locais foram observados em máquinas diferentes, sem comparação isolada de modelo. Não se verificou se os exemplos fizeram parte do treinamento: ``desconhecida'' designa a apresentação inicial à sessão.
 
 \section{Conclusões e Trabalhos Futuros}\label{sec:conclusion}
-A contribuição do E2P é conectar a iniciativa exploratória de modelos locais a ações executáveis e a evidências que sustentam sua verificação. Nos dois ambientes, as trajetórias iniciaram operações de uso sem roteiro e alcançaram uma exceção reproduzível em comum. Os ensaios mostraram tanto asserções que discriminam alterações quanto uma suíte aprovada que não detectou a perda da criação de cartões. O instrumento torna examinável a relação entre a escolha da ação, o resultado observado e o critério avaliado.
+O objetivo geral foi investigar a capacidade de um modelo local explorar uma aplicação web desconhecida e observar possíveis falhas. As execuções sem roteiro em Windows e Apple Silicon mostraram operações alcançadas, exceções reproduzíveis e expectativas sem fundamento. O objetivo foi atendido ao caracterizar essa capacidade e seus limites nas condições avaliadas.
 
-Em relação aos agentes web discutidos na literatura, o trabalho examina a iniciativa anterior à especificação de uma tarefa; em relação à geração de testes, acompanha a origem e a conservação do oráculo. O caso do formulário evidencia por que explorar, reproduzir e julgar uma violação são atividades complementares. A resposta ao problema de pesquisa é, assim, uma capacidade inicial observada em operações delimitadas, apoiada por mecanismos que permitem conferir os resultados e recusar expectativas sem fundamento.
+O primeiro objetivo específico, reconhecer funções a partir de documentação, código e interface, foi atendido pela identificação de registro e remoção de lançamentos, cálculo de saldo e armazenamento no Expense Tracker. A exploração posterior exercitou parte dessas funções, permitindo distinguir reconhecimento, execução e verificação.
 
-Na comparação pareada, o modelo alcançou funções adicionais no Expense Tracker e apresentou maior tempo de exploração. A avaliação futura pode usar um seletor orientado à novidade como referência experimental, ampliar o corpus e colher julgamentos humanos independentes sobre as alegações.
+O segundo objetivo, selecionar e executar ações relacionadas ao propósito do produto, foi atendido pelas jornadas de registro financeiro, escolha de assentos e uso de filtros de tarefas. Na comparação pareada, o modelo alcançou 12 resultados e a seleção uniforme, seis. O ganho concentrou-se no Expense Tracker, com maior tempo mediano para o modelo.
 
-O JEV, da TypeSafe, é uma possibilidade de continuidade para decisões estruturadas, a avaliar por concordância com julgamentos humanos e custo de execução~\cite{typesafe2026jev}.
+O terceiro objetivo, registrar estados e evidências para revisar a trajetória, foi concretizado pela associação entre passos, estados, parâmetros, capturas e diagnósticos. O histórico revelou asserções insuficientes nos cartões e controles oferecidos com o painel invisível. Após ajustar o catálogo, o modelo criou cartões nas três tentativas do reteste.
 
-Outra direção é comparar máquinas e configurações de inferência conforme o procedimento discutido na Seção~\ref{sec:depth}, medindo funções alcançadas, estabilidade e evidências de falha. Aplicações com jornadas integradas, diferentes perfis de acesso e persistência no servidor ampliariam os comportamentos investigados.
+O quarto objetivo, analisar hipóteses de falha e mecanismos de verificação, foi atendido pela reprodução das exceções de áudio e navegação vazia dos cartões e pela revisão do formulário. Comparar Enter com Submit mostrou que a validação ocorria na submissão, tornando injustificada a expectativa de validação isolada. As asserções distinguiram violações em versões alteradas. A concordância entre agentes foi medida, e a acurácia permanece dependente de referência externa.
+
+A contribuição do E2P é tornar examinável o percurso entre decisão, ação, resultado e asserção. A continuidade envolve jornadas integradas, persistência no servidor, uma referência orientada à novidade e medição do efeito de revisões anteriores. Julgamentos humanos independentes podem aprofundar a avaliação das alegações.
+
+Outra direção é variar separadamente modelo, quantização, contexto e máquina, conforme a Seção~\ref{sec:depth}. O JEV, da TypeSafe, poderá ser avaliado para decisões estruturadas por concordância com julgamentos humanos e custo de execução~\cite{typesafe2026jev}.
 
 \section*{Declaração de uso de inteligência artificial}
 A ferramenta Codex, da OpenAI, foi utilizada na revisão e atualização das diferentes seções deste artigo: organização textual, tradução do resumo, conferência bibliográfica, confronto com código e artefatos experimentais e formatação LaTeX. Registros de implementação e avaliação também incluem operações assistidas por IA. A definição do problema e das questões de pesquisa, as escolhas metodológicas e a interpretação das evidências integram a contribuição intelectual pela qual o autor responde; a ferramenta oferece sugestões e realiza operações de apoio nessas atividades.
 
 \bibliographystyle{sbc}
-\nocite{franco2026e2p}
 \bibliography{sbc-template}
 \end{document}
