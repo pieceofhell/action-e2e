@@ -202,10 +202,10 @@
   {
     "date": "2026-11-23",
     "path": "current/article.pdf",
-    "sha256": "b6a6a1c30463a7bd470471cb1e97e49af677a2e4478e03f781e5d0216381b25f",
+    "sha256": "e4bf9462de1b6beedd4541dcb2988b97ea41f578af5f600306ce4c27421a7537",
     "sources": {
       "current-exploration.tex": "312becaec168a0855881ff2211535d375212f37e8bbd0fa805e3eb46d0c96465",
-      "main.tex": "b7f72b4e2c16aa054b07923d0f9aff61112f7bcfdd50248c650ebb3d74f2a454",
+      "main.tex": "40dcc85587a32c4f908818886684b2c119cb5f106e9b67282764ba9c8931c12c",
       "sbc-template.bib": "c712eec15ea7470be3752867e1ab06663158fcfb24309dc9e6f38c8ac9326ed7",
       "sbc-template.sty": "dbe513d56dde32bedc53dcf7b9efba052ff1b3b747037ed2f284f7095a91e895",
       "sbc.bst": "d884c6793e4ea54d13f5c751b3d6f4ea529a62d0906cd9774f2ec350b394691f",
