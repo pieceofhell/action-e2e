@@ -1,0 +1,27 @@
+{
+  "capturedAt": "2026-11-24T02:09:15.839Z",
+  "activity": "Exploring the live application",
+  "message": "The selected model is choosing safe interface action 3; the current adaptive budget is 12...",
+  "decision": "Decision 3 · adaptive budget 12",
+  "action": "OBSERVE\nReviewing the current interface\n\nThe model is choosing one action from the controls currently exposed by E2P.",
+  "target": "Memory Cards - /",
+  "state": "running",
+  "previewVisible": true,
+  "purpose": "Captura ilustrativa da interface durante uma exploração real. Não integra as coletas nem os resultados quantitativos do artigo.",
+  "project": "Memory Cards",
+  "runId": "memory-cards-2026-11-24T02-09-06-672Z-4c3978",
+  "provider": "llama-cpp",
+  "model": "qwen3.8-vl-27b-iq1m-figure",
+  "contextTokens": 16384,
+  "viewport": {
+    "width": 1280,
+    "height": 1000,
+    "deviceScaleFactor": 1.5
+  },
+  "screenshotSha256": "faa32adc6482d2fad5eded81976a7c2534fea43b320b7d8c6d62f007daded2c6",
+  "sourceRunStatus": "completed",
+  "sourceRunUsedModel": true,
+  "sourceRunSteps": 8,
+  "sourceRunLogSha256": "a253f05bc6d84a3ea83aa3a98295913af0548e6851f4cf71a89586dd41c480f4",
+  "sourceExplorationSha256": "8ab9d657123876ac8e77495c8d7833f636d65e0e3ca460ab5d0d32a434c8a51f"
+}

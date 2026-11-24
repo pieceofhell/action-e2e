@@ -16,8 +16,11 @@
 | Revisão após parecer do orientador, 20/11/2026, preservada | [PDF](versions/2026-11-20-orientador/article.pdf) | [main.tex](versions/2026-11-20-orientador/main.tex) | Referências na introdução, síntese metodológica, posicionamento, figuras e conclusão vinculada aos objetivos. |
 | Adequação ao limite de páginas, 23/11/2026, preservada | [PDF](versions/2026-11-23-limite-16paginas/article.pdf) | [main.tex](versions/2026-11-23-limite-16paginas/main.tex) | 16 páginas, incluindo referências; versão anterior à restauração das tabelas. |
 | Restauração das tabelas e ajustes de redação, 23/11/2026, preservada | [PDF](versions/2026-11-23-tabelas-restauradas/article.pdf) | [main.tex](versions/2026-11-23-tabelas-restauradas/main.tex) | 16 páginas com a tabela completa de aplicações, síntese das questões de pesquisa e proposta de avaliação do JEV. |
-| Revisão de fluidez, 23/11/2026 | [Artigo atual](current/article.pdf) | [main.tex](current/main.tex) | Seis parágrafos conectados com maior fluidez e identificação explícita das duplas de agentes, mantendo 16 páginas. |
+| Revisão de fluidez, 23/11/2026, preservada | [PDF](versions/2026-11-23-fluidez/article.pdf) | [main.tex](versions/2026-11-23-fluidez/main.tex) | Seis parágrafos conectados com maior fluidez e identificação explícita das duplas de agentes, mantendo 16 páginas. |
+| Revisão dos sete comentários, 23/11/2026 | [Artigo atual](current/article.pdf) | [main.tex](current/main.tex) | Captura real do E2P durante a exploração, respostas às questões integradas à discussão, revisão da fluidez e declaração de IA; 16 páginas. |
 | Anteriormente publicada no GitHub | [Baseline remota](versions/remote-baseline/article.pdf) | [Fontes históricas](versions/remote-baseline/main.tex) | Preservada para continuidade do repositório. Não é o artigo de 18/10. |
+
+A nova Figura 3 é uma captura ilustrativa de uma exploração real do Memory Cards, realizada apenas para mostrar a interface. Ela não integra as coletas nem os resultados quantitativos do artigo. Os [metadados da captura](current/figures/e2p-live-exploration.json) registram modelo, contexto, execução, momento da captura e hashes dos arquivos de origem.
 
 [versions.json](versions.json) registra hashes dos PDFs e fontes. O PDF anterior tem SHA-256 `c94145ddacaf7232c8169285b4ab7c29fc6e317643d647e7f44adfaad93b5d64`.
 
