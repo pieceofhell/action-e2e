@@ -77,24 +77,52 @@ O conjunto principal de aplicações foi selecionado de Vanilla Web Projects, um
 
 Cada exemplo possui um HTML de entrada e dois a quatro arquivos-fonte, com 118 a 372 linhas não vazias, incluindo comentários. A contagem exclui dependências, saídas geradas, mídia e minificados. Cinco aplicações consultam serviços externos via \texttt{fetch}, quatro usam armazenamento no navegador e duas empregam APIs de fala. Essas diferenças permitem observar operações locais e efeitos que dependem de rede ou de recursos do navegador.
 
-A Tabela~\ref{tab:corpus} apresenta as sete aplicações exploradas. O inventário complementar registra as 21 aplicações caracterizadas, seus arquivos, medidas e comportamentos de referência.
+A Tabela~\ref{tab:corpus} apresenta as 21 aplicações caracterizadas; sete aplicações foram exploradas nas rodadas descritas a seguir, incluindo o TodoMVC React. O inventário complementar registra arquivos, medidas e comportamentos de referência.
 
 \begin{table}[H]
 \centering
-\caption{Aplicações exploradas e operações de interesse.}
+\caption{Aplicações caracterizadas e comportamentos de interesse para exploração.}
 \label{tab:corpus}
 \footnotesize
-\begin{tabular}{>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{9.9cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}p{7.4cm}>{\raggedright\arraybackslash}p{3.75cm}}
 \toprule
-Aplicação & Operações de interesse\\
+Família (n) & Aplicações e o que permitem fazer & Efeitos a observar\\
 \midrule
-Expense Tracker & Registrar e remover lançamentos, calcular saldo e restaurar dados após recarga.\\
-Movie Seat Booking & Selecionar filme e lugares, calcular preço e restaurar a seleção.\\
-Modal Menu Slider & Abrir e fechar menu lateral e diálogo de cadastro.\\
-Form Validator & Preencher dados e conferir a validação após submissão.\\
-Music Player & Reproduzir, pausar, trocar de faixa e alterar a posição de reprodução.\\
-Memory Cards & Criar, virar, navegar e excluir cartões de estudo, preservando a coleção.\\
-TodoMVC React & Criar, editar, concluir, filtrar e excluir tarefas.\\
+Dados e formulários (5) &
+\textbf{DOM Array Methods} ordena e filtra patrimônios.
+\textbf{Expense Tracker} registra receitas e despesas.
+\textbf{Form Validator} valida dados de cadastro.
+\textbf{Memory Cards} cria cartões de estudo com perguntas e respostas.
+\textbf{Movie Seat Booking} seleciona filme e lugares para calcular o preço. &
+Mudanças no saldo e no preço, mensagens de validação e restauração de dados após recarregar.\\
+\addlinespace
+Busca e seleção (5) &
+\textbf{Exchange Rate} converte valores entre moedas.
+\textbf{Infinite Scroll Blog} carrega publicações à medida que se rola a página.
+\textbf{Lyrics Search} busca letras por título ou artista.
+\textbf{Meal Finder} busca receitas e exibe ingredientes.
+\textbf{Product Filtering} filtra produtos por texto e categoria. &
+Valor convertido, novos itens ao rolar e resultados que correspondem à consulta ou ao filtro.\\
+\addlinespace
+Mídia e voz (4) &
+\textbf{Custom Video Player} reproduz e avança em um vídeo.
+\textbf{Music Player} reproduz músicas e troca de faixa.
+\textbf{Speak Number Guess} interpreta palpites falados.
+\textbf{Speech Text Reader} lê textos em voz alta. &
+Mudança de faixa ou posição, retorno ao palpite e início ou pausa da reprodução.\\
+\addlinespace
+Jogos e temporização (5) &
+\textbf{Breakout} usa uma raquete para rebater a bola contra blocos.
+\textbf{Hangman} revela letras de uma palavra oculta.
+\textbf{New Year Countdown} conta o tempo até o ano-novo.
+\textbf{Relaxer App} guia ciclos de respiração.
+\textbf{Typing Game} desafia a digitar palavras dentro do prazo. &
+Blocos removidos, letras reveladas, pontuação, tempo restante e fases da respiração.\\
+\addlinespace
+Interação e ordenação (2) &
+\textbf{Modal Menu Slider} abre um menu lateral e um diálogo de cadastro.
+\textbf{Sortable List} reordena pessoas por patrimônio via arraste. &
+Visibilidade dos painéis, mudança de posição e indicação da ordem correta.\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -102,7 +130,7 @@ TodoMVC React & Criar, editar, concluir, filtrar e excluir tarefas.\\
 
 \begin{samepage}
 \subsection{Exploração e coleta de evidências}
-Na exploração inicial, o modelo recebe documentação, trechos de código, o estado estruturado da interface e imagens quando habilitadas. A aplicação é considerada desconhecida para a sessão por ser apresentada sem roteiro ou descrição de defeito. O modelo escolhe ações e parâmetros no catálogo de controles observados e recebe o estado resultante para decidir o próximo passo. A Figura~\ref{fig:pipeline} apresenta o processo.
+Na exploração inicial, o modelo recebe documentação, código, estado da interface e imagens quando habilitadas, sem roteiro ou descrição de defeito. Escolhe ações e parâmetros no catálogo de controles observados e usa o estado resultante na decisão seguinte (Figura~\ref{fig:pipeline}).
 
 \begin{figure}[H]
 \centering
@@ -128,7 +156,7 @@ arrow/.style={-{Latex[length=2mm]},thick},node distance=0.48cm and 0.55cm]
 
 As setas contínuas indicam a sequência de elaboração dos testes. A seta tracejada indica o arquivamento das hipóteses para revisão, da qual a continuidade pode depender. A compilação e a execução acrescentam seus próprios resultados ao histórico.
 
-A validação inclui duas explorações por aplicação em Expense Tracker, Movie Seat Booking e Modal Menu Slider, alternando os alvos entre repetições. Os casos permitem investigar entrada tipada e cálculo, seleção com persistência e ciclo de painéis, respectivamente. O perfil de acesso é convidado, com dados fictícios e contexto de navegador isolado em cada tentativa. A implementação dos serviços é identificada por resumos criptográficos (\textit{hashes}) e mantida fixa durante a coleta.
+A validação inclui duas explorações por aplicação em Expense Tracker, Movie Seat Booking e Modal Menu Slider, alternando os alvos entre repetições. Os casos permitem investigar entrada tipada e cálculo, seleção com persistência e ciclo de painéis, respectivamente. As execuções ocorreram sem autenticação, com dados fictícios e contexto de navegador isolado em cada tentativa. A implementação dos serviços é identificada por resumos criptográficos (\textit{hashes}) e mantida fixa durante a coleta.
 
 Nas rodadas complementares, Form Validator permite observar o retorno à submissão de dados, Music Player combina controles de reprodução e mudanças de faixa, e Memory Cards permite acompanhar criação e restauração de dados locais. TodoMVC React~\cite{tastejs2026todomvc} acrescenta componentes React, gerenciamento de estado e filtros por rotas. Houve duas repetições intercaladas por configuração, com os mesmos arquivos-fonte dos alvos após normalização dos finais de linha. A Figura~\ref{fig:interfaces} ilustra dois estados dessas aplicações.
 
@@ -148,7 +176,7 @@ Nas rodadas complementares, Form Validator permite observar o retorno à submiss
 \label{fig:interfaces}
 \end{figure}
 
-O procedimento preserva ações, parâmetros, estados e diagnósticos. A matriz de referência associa funções a passos e estados. Na rodada em Apple Silicon, o protocolo registrou o resumo criptográfico da lista no início e não a forneceu ao modelo; sua aplicação à coleta anterior é retrospectiva. Uma tentativa registra a ação proposta; \textit{exercitar} requer observar o efeito da operação, e \textit{verificar} exige confrontá-lo com uma expectativa fundamentada. A classificação automática orienta a inspeção, pois a ação ou a asserção encontrada pode se referir a outra propriedade.
+Registram-se ações, parâmetros, estados e diagnósticos, associados às funções pela matriz de referência. No M4, seu hash foi registrado antes da coleta, sem fornecê-la ao modelo; a análise da coleta anterior é retrospectiva. Propor uma ação não comprova exercê-la: exige-se observar seu efeito e confrontá-lo com uma expectativa fundamentada para verificá-la. A classificação automática requer inspeção, pois pode atribuir outra propriedade.
 
 \subsection{Escolha e preparação do ambiente}
 Os modelos Qwen foram usados por aceitar texto e imagens, o que permite combinar a estrutura da página com capturas da interface. O llama.cpp~\cite{ggml2026llama} mantém a inferência na própria máquina, permite configurar pesos e contexto e usa a aceleração disponível em cada equipamento. O servidor foi iniciado em endereço local com o arquivo de pesos GGUF e o projetor visual correspondente. O E2P recebeu o endereço do serviço e o alias do modelo.
@@ -162,9 +190,9 @@ Foi usado o mesmo motor de navegador para explorar e reexecutar os testes nas du
 O orçamento nominal das explorações iniciais é de 20 ações e 180 segundos nas duas configurações. A profundidade depende das escolhas, da inferência, da resposta do alvo e da preparação das evidências. O relógio da página é isolado durante as decisões para reduzir a interferência da latência em interfaces temporizadas.
 
 \subsection{Validação e critérios de interpretação}
-A exploração é examinada por ações concluídas, funções reconhecidas, mudanças de estado e diagnósticos observados. A avaliação de um caso executável confronta a intenção do critério com sua asserção: entidade, valor esperado, comparação e momento de verificação. Um teste de persistência, por exemplo, precisa criar estado, recarregar e conferir o mesmo estado restaurado. A existência de um campo ou de um cabeçalho serve como evidência de interface, mas não substitui uma propriedade de domínio.
+A exploração é avaliada por ações, funções, estados e diagnósticos. Nos testes, confrontam-se critério e asserção quanto a entidade, valor esperado, comparação e momento da verificação. Para persistência, exige-se criar, recarregar e conferir o mesmo estado restaurado; a existência de um campo ou cabeçalho não comprova essa propriedade.
 
-A implementação é submetida à suíte interna e a verificações de navegador com versões de referência e cópias modificadas dos alvos. São avaliadas mudança de faixa, atualização de saldo e armazenamento, além da preservação de um valor esperado em formulário de controle com regra explícita de normalização. Em cada caso, a mesma suíte é executada no original e na cópia alterada; o efeito da alteração é conferido separadamente no navegador. Esses ensaios verificam a resposta das asserções, enquanto as explorações examinam as decisões do modelo.
+A suíte interna avalia o instrumento. Para avaliar as asserções, executa-se a mesma suíte em versões de referência e cópias alteradas, conferindo separadamente cada alteração no navegador. Os casos abrangem mudança de faixa, saldo, armazenamento e preservação do valor esperado em um formulário com regra explícita de normalização. Esses ensaios distinguem a qualidade das asserções das decisões exploratórias do modelo.
 
 As ações associadas a exceções são repetidas em sessões limpas. A coleta em Apple Silicon foi conferida por inspeção e ensaios dirigidos no Chromium em Windows. Repetiram-se interações de formulário, áudio, cartões e tarefas e reexecutou-se a suíte dos cartões em dois estados de implementação. Em duas rodadas, pares de agentes em contextos separados julgaram as mesmas dez alegações com passos, estados, diagnósticos e código. Na segunda rodada, o pacote foi reordenado e a informação de retenção foi omitida. Ambas as rodadas ocultaram os vereditos originais e o parecer do outro agente.
 
@@ -181,35 +209,35 @@ O E2P usa Node.js e Express, Cheerio para inspeção de documentação e código
 
 A interface reúne as etapas e permite consultar seus artefatos. A Figura~\ref{fig:e2p-ui} mostra o histórico de uma execução sobre o Memory Cards, com os painéis de inspeção, exploração, critérios de aceitação e testes gerados.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.80\linewidth]{figures/e2p-run-history.png}
 \caption{Histórico do E2P com as etapas e os testes de uma execução sobre o Memory Cards.}
 \label{fig:e2p-ui}
 \end{figure}
 
-As explorações avaliadas usam llama.cpp. No modo convidado, capturas podem complementar o modelo de objetos do documento (\textit{Document Object Model}, DOM) quando o provedor suporta visão. O envio ao modelo é controlado separadamente do registro da imagem.
+Capturas de tela podem complementar o modelo de objetos do documento (\textit{Document Object Model}, DOM) quando a análise visual está habilitada. Seu envio ao modelo é controlado separadamente do registro da imagem.
 
 \subsection{Exploração limitada e representação de estado}
 O modelo escolhe ações e parâmetros em JSON a partir dos controles observados. O executor valida a decisão e aplica a ação no navegador. Decisões inválidas recebem tentativas limitadas de correção. Se persistirem, a exploração termina e conserva as observações registradas.
 
-Objetivos QA derivados da inspeção contextualizam entrada, seleção, navegação, validação, temporização, persistência e cálculo. Esperas explícitas são limitadas a 12 segundos. Uma recarga depende de indícios de persistência e mudança anterior. Essas oportunidades orientam a descoberta. A comprovação exige observar o efeito correspondente.
+Objetivos QA derivados da inspeção orientam as operações de uso. Esperas são limitadas a 12 segundos, e a recarga depende de indícios de persistência e mudança anterior. Comprovar uma operação exige observar seu efeito.
 
-O relógio da página convidada é pausado durante a inferência e retomado antes da ação, reduzindo mudanças silenciosas de estado enquanto o modelo decide. A inferência integra o orçamento total; serviços externos mantêm sua própria temporização. A política prioriza entradas fictícias ordinárias, com correção limitada após validação e respeito aos limites declarados pelos controles. O esgotamento do catálogo encerra a exploração das ações permitidas naquela trajetória.
+O relógio da página é pausado durante a inferência e retomado antes da ação, reduzindo mudanças silenciosas de estado enquanto o modelo decide. A inferência integra o orçamento total; serviços externos mantêm sua própria temporização. A política prioriza entradas fictícias ordinárias, com correção limitada após validação e respeito aos limites declarados pelos controles. O esgotamento do catálogo encerra a exploração das ações permitidas naquela trajetória.
 
 \subsection{Planejamento, compilação e execução}
-Fluxos e critérios devem remeter a controles e transições registrados. O planejamento recebe resumos de ações e estados com identificadores, reduzindo repetição de catálogos extensos no contexto. A revisão permite selecionar e editar critérios. Em lote, são admitidos fluxos fundamentados de confiança média/alta ou, no modo convidado, um teste explicitamente limitado de transição observada, desde que haja ação concluída, mudança, controle estável e resultado citado.
+Fluxos e critérios devem remeter a controles e transições registrados. O planejamento recebe resumos de ações e estados com identificadores, reduzindo repetição de catálogos extensos no contexto. A revisão permite selecionar e editar critérios. Em lote, são admitidos fluxos fundamentados de confiança média/alta ou um teste explicitamente limitado de transição observada, desde que haja ação concluída, mudança, controle estável e resultado citado.
 
-No modo convidado, o modelo escolhe a jornada e interpreta seu significado. O compilador traduz os passos para Playwright e associa as verificações disponíveis. A qualidade do teste depende do comportamento alcançado e da preservação do critério na asserção.
+O modelo escolhe a jornada e interpreta seu significado. O compilador traduz os passos para Playwright e associa as verificações disponíveis. A qualidade do teste depende do comportamento alcançado e da preservação do critério na asserção.
 
 Um contrato liga origem da expectativa, ação, comparação, evidência e asserção. Critérios editados são revalidados e os não suportados ficam sem verificação. O executor distingue término operacional, falha de asserção e erro de infraestrutura. O sucesso exige relatório válido e a cobertura exige um conjunto de referência.
 
 \subsection{Hipóteses, reprodução e memória}
-Um papel autor propõe hipóteses a partir da trajetória; um papel crítico examina ação, expectativa e efeito alegado. Regras determinísticas filtram candidatos e podem registrar exceções do navegador. Os papéis utilizam o mesmo perfil de modelo. Hipóteses elegíveis passam por reprodução em contexto limpo, repetindo ações conhecidas e comparando o efeito. A procedência da expectativa é conferida como requisito adicional para classificar a violação.
+Um papel autor propõe hipóteses com base na trajetória e um crítico examina ação, expectativa e efeito, ambos com o mesmo perfil de modelo. Regras determinísticas filtram candidatos e podem registrar exceções do navegador. Hipóteses elegíveis são reproduzidas em contexto limpo, repetindo ações e comparando efeitos; sua classificação exige conferir também o fundamento da expectativa.
 
 O coletor registra diálogos nativos vinculados à ação, permitindo observar mensagens exibidas fora do DOM. Entradas numéricas fictícias exigem um perfil descartável local explícito. Seus valores respeitam os limites e o incremento declarados no HTML; credenciais continuam sujeitas à política de acesso.
 
-O histórico preserva etapas, erros, testes, capturas, hipóteses e revisões humanas justificadas. Até 20 revisões recentes por caminho de projeto podem contextualizar autor e crítico, sem atualizar os pesos do modelo. Seu efeito permanece por medir. A Seção~\ref{sec:paired-results} apresenta o ciclo observado de análise, ajuste do explorador e reteste.
+O histórico reúne etapas, erros, testes, capturas e hipóteses para vincular as revisões humanas justificadas às evidências. Essas revisões podem contextualizar os papéis autor e crítico em execuções posteriores, recuperando até 20 registros recentes do mesmo projeto, sem atualizar os pesos do modelo. Embora o efeito dessa recuperação ainda não tenha sido medido, a Seção~\ref{sec:paired-results} apresenta um ciclo em que a análise dos registros orientou um ajuste no explorador e seu reteste.
 
 \section{Resultados e Discussão}\label{sec:results}
 \subsection{Exploração inicial na instância atual}
@@ -217,9 +245,7 @@ Foram registradas 14 explorações em sete aplicações no Windows e oito explor
 
 \input{current-exploration.tex}
 
-Na inspeção do Expense Tracker, o modelo reconheceu registro e remoção de lançamentos, cálculo de saldo e armazenamento local. A jornada subsequente permite conferir quais dessas funções foram exercitadas.
-
-Nas duas explorações do registro financeiro, o modelo preencheu a descrição \textit{Lunch}, informou 15,00, confirmou o formulário e recarregou a página. O histórico manteve o lançamento e o saldo observado foi 15,00. A trajetória alcançou, assim, criação e restauração de estado de domínio. O catálogo informou os limites numéricos e o incremento aceito pelo campo, permitindo que o modelo escolhesse um valor sintético compatível com a validação nativa.
+Na inspeção do Expense Tracker, o modelo reconheceu registro e remoção de lançamentos, cálculo de saldo e armazenamento local. Nas duas explorações, preencheu \textit{Lunch} e 15,00, confirmou o formulário e recarregou a página, mantendo o lançamento e o saldo de 15,00. Alcançou, portanto, criação e restauração. Os limites e o incremento informados pelo catálogo permitiram escolher um valor compatível com a validação nativa.
 
 No seletor de assentos, a trajetória percorreu escolhas de filme e lugares, produzindo a maior quantidade de estados da rodada. No exemplo de menu e diálogo, percorreu o ciclo de abertura, interação com campos e fechamento dos painéis. A comparação evidencia alcances distintos: criação e restauração de um lançamento, seleção entre controles e transições de apresentação. A finalidade da aplicação permite interpretar os passos como operações de uso.
 
@@ -242,9 +268,9 @@ TodoMVC React & 5/5 & 5/5 & Criação de tarefa e uso de filtros nas duas config
 \end{tabular}
 \end{table}
 
-No TodoMVC, a tarefa inserida aparece após Enter e fica fora do filtro Completed; nenhuma trajetória conclui a tarefa. No Memory Cards, a criação não foi concluída e a recarga ocorreu com a coleção vazia. A regra automática da matriz creditou restauração por aceitar uma recarga após qualquer mudança anterior, inclusive de um campo de entrada. A inspeção dos passos mostrou que não havia cartão a restaurar. A matriz foi útil para localizar essa divergência, e a classificação funcional decorre do efeito observado.
+No TodoMVC, a tarefa aparece após Enter e fica fora do filtro Completed, sem ser concluída nas trajetórias. No Memory Cards, a recarga ocorreu com a coleção vazia. A matriz creditou restauração por aceitar qualquer mudança anterior, inclusive em um campo de entrada. A inspeção corrigiu essa classificação: não havia cartão a restaurar.
 
-No formulário, a política restringiu e-mail e senha. As hipóteses incluíram validação imediata de Username e ausência de submissão ao pressionar Enter. A conferência mostrou que digitar atualiza o valor, sem validar antes da submissão. Enter e Submit disparam o mesmo evento, marcam Username como válido e exibem as mesmas mensagens nos demais campos. A inspeção do manipulador de submissão sustenta essa leitura: os efeitos foram reproduzidos, mas as expectativas que os classificavam como defeitos não tinham fundamento.
+No formulário, e-mail e senha foram restringidos pela política de acesso. As hipóteses exigiam validação imediata de Username e alegavam ausência de submissão por Enter. A conferência e o código mostraram que a validação ocorre na submissão: Enter e Submit disparam o mesmo evento, validam Username e exibem as mesmas mensagens nos demais campos. Os efeitos eram reproduzíveis, mas as expectativas de defeito não tinham fundamento.
 
 \subsection{Validação das propriedades observadas}
 A suíte interna registrada na coleta original contém 152 testes aprovados, incluindo contratos de decisão, identidade de campo, correspondência entre ação e estado e coerência do crítico. Esses testes avaliam o instrumento; as verificações seguintes tratam das propriedades dos alvos.
@@ -270,9 +296,9 @@ Valor aprovado no critério & Produzir 42 quando se exige 99 & Passa & Falha\\
 
 O formulário de controle verifica uma propriedade central do contrato. Mesmo quando a trajetória registrada mostra 42, o critério aprovado exige 99; o teste gerado conserva 99 como resultado esperado. A implementação de referência aplica essa regra e passa, enquanto a cópia que mantém 42 falha. Esse procedimento confirma que a observação do alvo não substitui automaticamente a expectativa utilizada para avaliá-lo.
 
-No ensaio de geração e execução do Memory Cards no M4, os três testes gerados passaram. A inspeção confirmou asserções sobre valores digitados e um título, sem verificar as funções de referência dos cartões. Em uma conferência posterior no Windows, a mesma suíte passou tanto no original quanto em uma cópia com a criação desativada. Um roteiro de controle, elaborado para a conferência, criou e restaurou um cartão no original e constatou sua ausência na cópia. A aprovação da suíte indicou que a interface exercitada respondia; a comparação mostrou que ela não detectava a perda da criação.
+Os três testes gerados no M4 para Memory Cards passaram, mas verificavam valores digitados e um título. No Windows, a mesma suíte passou no original e na cópia com criação desativada. Um roteiro de controle criou e restaurou um cartão no original e constatou sua ausência na cópia. A suíte verificava a interface exercitada, mas não detectava a perda da criação.
 
-Em novo controle dirigido, o compilador vinculou asserções distintas à criação e à recarga explícita. O teste conferiu a presença da mesma pergunta e resposta no cartão em ambos os passos. O mesmo arquivo passou no original e falhou em asserções diferentes nas duas cópias: imediatamente após adicionar quando a criação estava desativada e após a recarga quando a restauração estava desativada.
+Em outro controle dirigido, o compilador vinculou asserções de pergunta e resposta à criação e à recarga explícita. O mesmo teste passou no original e falhou após adicionar na cópia sem criação e após recarregar na cópia sem restauração.
 
 \subsection{Resultados da comparação pareada}\label{sec:paired-results}
 As 24 tentativas foram concluídas. A Tabela~\ref{tab:comparison} soma efeitos por tentativa. Cada um dos 18 efeitos contabilizados foi reconferido no navegador com a asserção correspondente.
@@ -297,24 +323,36 @@ Total & 21 & 12 & 6 \\
 {\footnotesize No player, o modelo voltou a faixa e a seleção uniforme avançou.}
 \end{table}
 
-\begin{samepage}
-O modelo ganhou três pares no Expense Tracker e empatou nos demais, com diferença média de 0,5 efeito por par. As medianas de exploração foram 49,25 e 4,17 segundos, excluindo testes. Algumas ações excederam o limite nominal.\par
-\end{samepage}
+O modelo ganhou três pares no Expense Tracker e empatou nos demais, com diferença média de 0,5 efeito por par. As medianas de exploração foram 49,25 e 4,17 segundos, excluindo testes. Algumas ações excederam o limite nominal.
 
-\begin{samepage}
 \paragraph{Ciclo de análise e reteste no Memory Cards.}
-Na comparação principal, o modelo não criou cartões em nenhuma das três tentativas. A análise dos registros revelou que o E2P oferecia os campos e o botão de criação enquanto o painel estava invisível. O explorador passou a verificar a visibilidade dos elementos ancestrais do controle para montar o catálogo. No reteste focal, com o mesmo modelo, as mesmas três sementes, a mesma ordem dos pares e o mesmo orçamento, o modelo abriu o painel, preencheu os campos e criou um cartão nas três tentativas. Os três testes de criação passaram na reexecução e a seleção uniforme permaneceu sem criações. A restauração após recarga explícita ficou fora das trajetórias observadas. O reteste foi motivado pela coleta inicial e ilustra como seus registros orientaram uma melhoria no catálogo entregue ao modelo.\par
-\end{samepage}
+Na comparação principal, não houve criação de cartões nas três tentativas do modelo. Os registros mostraram que o catálogo oferecia campos e botão de criação com o painel invisível. Corrigiu-se o explorador para conferir a visibilidade dos ancestrais do controle. No reteste focal, mantiveram-se modelo, três sementes, ordem dos pares e orçamento: o modelo abriu o painel, preencheu os campos e criou um cartão em cada tentativa. Os três testes de criação passaram na reexecução, enquanto a seleção uniforme permaneceu sem criações. Nenhuma trajetória alcançou restauração após recarga explícita. O caso demonstra uma melhoria no catálogo motivada pelos registros da coleta inicial.
 
 \subsection{Observação e reprodução de falhas}
-Nas duas configurações, a instrumentação registrou no Music Player a exceção de escrita em elemento ausente durante a atualização do tempo (\texttt{currTime} e \texttt{durTime}). A conferência no navegador constatou mudança da faixa e funcionamento do comando de pausa, mesmo com a exceção. O diagnóstico, portanto, localiza uma falha na atualização de tempo, sem sustentar as alegações sobre falha de troca de faixa ou do botão de reprodução. No Memory Cards, a navegação sem cartão atingida no Windows gera uma exceção ao acessar \texttt{cardsEl[currentActiveCard]}; nenhuma ação de navegação foi concluída nas explorações do M4.
+As duas configurações registraram no Music Player uma exceção ao atualizar \texttt{currTime} e \texttt{durTime}, elementos ausentes. A conferência confirmou troca de faixa e pausa apesar da exceção, que localiza uma falha na atualização do tempo e não nesses comandos. No Memory Cards, a navegação sem cartões no Windows gera exceção em \texttt{cardsEl[currentActiveCard]}; no M4, nenhuma navegação foi concluída.
 
-A primeira dupla de agentes concordou em nove das dez alegações (\(\kappa=0{,}75\)) e a segunda em oito (\(\kappa=0{,}58\)). Nas duas rodadas, os agentes confirmaram duas ocorrências da mesma exceção de atualização do tempo do áudio. A primeira dupla divergiu sobre a evidência da ordem das faixas. Na segunda, ambas as divergências trataram da associação temporal entre o clique em Play/Pause e os estados de reprodução e pausa registrados na sondagem.
+As duplas concordaram em nove e oito das dez alegações (\(\kappa=0{,}75\) e \(0{,}58\)). Ambas confirmaram duas ocorrências da exceção de atualização do tempo do áudio. A primeira divergiu sobre a evidência da ordem das faixas; na segunda, as duas divergências envolveram a associação temporal entre cliques em Play/Pause e os estados registrados na sondagem.
 
 \paragraph{Verificação após a coleta.} Após a rodada no Windows, o reprodutor foi ajustado para tratar recarga e espera como operações do navegador. A conferência então repetiu as quatro trajetórias com diagnóstico em sessões limpas. O suplemento conserva as explorações originais separadas dessas reproduções, que reutilizam passos gravados.
 
 \subsection{Profundidade exploratória e capacidade computacional}\label{sec:depth}
-A coleta no M4 demonstra viabilidade em uma segunda configuração local, com operações comuns e diferenças de alcance nos controles de mídia e cartões. Hardware, modelo, quantização, contexto e ambiente de execução variaram juntos. A unidade de comparação é a configuração completa. Mais memória pode permitir menor compressão dos pesos ou mais evidência por chamada; menor latência pode permitir mais decisões no mesmo intervalo. Medir esses efeitos separadamente requer registrar tokens utilizados, memória, latência e funções alcançadas enquanto se varia um fator por vez.
+Na configuração M4, houve operações comuns e diferenças nos controles de mídia e cartões. Como hardware, modelo, quantização, contexto e ambiente variaram juntos, compara-se a configuração completa. Mais memória pode acomodar pesos menos comprimidos ou mais contexto; menor latência pode ampliar o número de decisões. Para isolar esses efeitos, devem-se registrar tokens, memória, latência e funções alcançadas, variando um fator por vez.
+
+\subsection{Respostas às questões de pesquisa}
+\begin{table}[H]
+\centering\small
+\caption{Evidências e alcance das respostas às questões de pesquisa.}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{5.8cm}>{\raggedright\arraybackslash}p{5.5cm}}
+\toprule
+Questão & Evidência & Limite \\
+\midrule
+QP1 & Na comparação, 12 efeitos com modelo e seis com a seleção uniforme. & Sete funções foram selecionadas no conjunto. O ganho concentrou-se no Expense Tracker. \\
+QP2 & Exceções reproduzíveis no player e nos cartões. As alegações de formulário exigiram conferência da expectativa. & Concordância entre agentes medida em dez alegações. Acurácia requer referência externa. \\
+QP3 & Os pares controlados distinguiram alterações por asserções ligadas à propriedade. & Os oráculos dirigidos avaliam as verificações escolhidas pelo avaliador. \\
+QP4 & Execução em Windows e M4. A comparação com a seleção uniforme mediu alcance e tempo no Windows. & Efeitos isolados de hardware, quantização e contexto seguem em aberto. \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Ameaças à Validade}\label{sec:threats}
 \textbf{Construção.} A matriz histórica cobre funções selecionadas por quem conhecia as coletas anteriores. Sua associação textual pode perder ações sem identificador e creditar efeitos alheios à função. A comparação pareada usa efeitos de domínio definidos pelo avaliador e reexecução das asserções. As contagens se restringem às funções escolhidas. As alterações controladas avaliam asserções sobre jornadas conhecidas.
@@ -323,7 +361,7 @@ A coleta no M4 demonstra viabilidade em uma segunda configuração local, com op
 
 \textbf{Avaliação e atribuição.} Os agentes podem compartilhar vieses~\cite{zheng2023judging}. As duas rodadas usam as mesmas dez alegações, com ocorrências repetidas. Estimar a precisão requer adjudicação externa. Estimar revocação requer um conjunto delimitado de defeitos de referência. A comparação pareada mede a vantagem sobre a política uniforme nas funções selecionadas. A amostra de conveniência, três repetições por alvo e os parâmetros distintos de entrada limitam a generalização.
 
-\textbf{Validade externa.} Predominam aplicações didáticas de uma origem comum, acrescidas de uma aplicação React, em modo convidado e Chromium. O porte delimita a transferência para sistemas com autenticação e persistência de servidor. Os dois perfis locais foram observados em máquinas diferentes, sem comparação isolada de modelo. Não se verificou se os exemplos fizeram parte do treinamento: ``desconhecida'' designa a apresentação inicial à sessão.
+\textbf{Validade externa.} Predominam aplicações didáticas de uma origem comum, acrescidas de uma aplicação React, sem autenticação e em Chromium. O porte delimita a transferência para sistemas com autenticação e persistência de servidor. Os dois perfis locais foram observados em máquinas diferentes, sem comparação isolada de modelo. Não se verificou se os exemplos fizeram parte do treinamento: ``desconhecida'' designa a apresentação inicial à sessão.
 
 \section{Conclusões e Trabalhos Futuros}\label{sec:conclusion}
 O objetivo geral foi investigar a capacidade de um modelo local explorar uma aplicação web desconhecida e observar possíveis falhas. As execuções sem roteiro em Windows e Apple Silicon mostraram operações alcançadas, exceções reproduzíveis e expectativas sem fundamento. O objetivo foi atendido ao caracterizar essa capacidade e seus limites nas condições avaliadas.
@@ -336,7 +374,7 @@ O terceiro objetivo, registrar estados e evidências para revisar a trajetória,
 
 O quarto objetivo, analisar hipóteses de falha e mecanismos de verificação, foi atendido pela reprodução das exceções de áudio e navegação vazia dos cartões e pela revisão do formulário. Comparar Enter com Submit mostrou que a validação ocorria na submissão, tornando injustificada a expectativa de validação isolada. As asserções distinguiram violações em versões alteradas. A concordância entre agentes foi medida, e a acurácia permanece dependente de referência externa.
 
-A contribuição do E2P é tornar examinável o percurso entre decisão, ação, resultado e asserção. A continuidade envolve jornadas integradas, persistência no servidor, uma referência orientada à novidade e medição do efeito de revisões anteriores. Julgamentos humanos independentes podem aprofundar a avaliação das alegações.
+A contribuição do E2P é tornar examinável o percurso entre decisão, ação, resultado e asserção. A continuidade envolve jornadas integradas, persistência no servidor, uma referência orientada à novidade e medição do efeito de revisões anteriores. Julgamentos humanos independentes podem aprofundar a avaliação das alegações. Também se propõe avaliar o JEV, da TypeSafe, para decisões estruturadas, medindo concordância com julgamentos humanos e custo de execução~\cite{typesafe2026jev}.
 
 \section*{Declaração de uso de inteligência artificial}
 A ferramenta Codex, da OpenAI, foi utilizada na revisão e atualização das diferentes seções deste artigo: organização textual, tradução do resumo, conferência bibliográfica, confronto com código e artefatos experimentais e formatação LaTeX. Registros de implementação e avaliação também incluem operações assistidas por IA. A definição do problema e das questões de pesquisa, as escolhas metodológicas e a interpretação das evidências integram a contribuição intelectual pela qual o autor responde; a ferramenta oferece sugestões e realiza operações de apoio nessas atividades.
