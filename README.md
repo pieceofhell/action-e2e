@@ -1,4 +1,10 @@
-# Action E2E Prototype
+# E2P — Action E2E Prototype
+
+## Final thesis materials
+
+- [Final defense presentation — E2P.pptx](presentation/E2P.pptx), including speaker notes, defended on 7 December 2026.
+- [Final article (16 pages)](paper/current/article.pdf) and [LaTeX source](paper/current/main.tex), revised on 11 December 2026.
+- This repository includes the current implementation and the controlled evaluation used in the thesis. See the [presentation record](presentation/README.md) for file provenance and the [controlled evaluation](docs/research/controlled-evaluation-20261110.md) for the experimental protocol.
 
 Current research revision is **11 November 2026**. The [controlled evaluation](docs/research/controlled-evaluation-20261110.md) documents the paired selector comparison and browser controls. The [second agent review](evaluation-results/dedicated-agent-review-20261111/README.md) revisits ten claims from the [Apple Silicon collection](evaluation-results/apple-m4-qwen3vl4b-20261107/README.md). See the [documentation index](docs/README.md) and [paper versions](paper/README.md).
 

@@ -1,5 +1,8 @@
 # Documentação do E2P
 
+- [Apresentação final da defesa](../presentation/E2P.pptx) e [registro do arquivo](../presentation/README.md).
+- [Artigo final](../paper/current/article.pdf) e [fontes](../paper/current/main.tex), revisados em 11/12/2026.
+
 - [Análise atual e plano de validação](research/critical-review-20261020.md): principais lacunas e critérios para reforçá-las.
 - [Execução remota na RTX 3060](guides/remote-rtx3060.md): instalação, modelos, operação contínua e acesso.
 - [Execução adaptável e boot no Linux](guides/portable-runtime.md): detecção de memória, notebook com 8 GB, perfis menores e inferência remota.
